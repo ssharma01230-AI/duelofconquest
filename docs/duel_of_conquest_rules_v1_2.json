@@ -1,0 +1,1135 @@
+{
+  "schema_version": "1.2.0",
+  "game": {
+    "id": "duel_of_conquest",
+    "name": "Duel of Conquest",
+    "genre": "competitive_1v1_trading_card_game",
+    "player_count": {
+      "minimum": 2,
+      "maximum": 2
+    },
+    "objective": "Reduce the opposing player's HP to 0.",
+    "win_conditions": [
+      {
+        "type": "opponent_hp_zero",
+        "condition": "opponent.hp <= 0",
+        "result": "opponent_loses"
+      },
+      {
+        "type": "opponent_deck_out",
+        "condition": "opponent is required to draw one or more cards and cannot draw the full required amount because their deck is empty",
+        "result": "opponent_loses",
+        "timing": "immediate"
+      }
+    ]
+  },
+  "starting_state": {
+    "players": 2,
+    "starting_hand_size": 5,
+    "maximum_deck_size": 60,
+    "minimum_deck_size": 40,
+    "starting_hp": 100,
+    "starting_attack": 0,
+    "starting_defence": 0,
+    "starting_focus": 0,
+    "starting_dice": 8,
+    "starting_field": {
+      "beast_zones": 4,
+      "ritual_zones": 2,
+      "active_magic_token_zones": 4,
+      "reserve_beast_zones": {
+        "count": 1,
+        "locked": true
+      },
+      "reserve_magic_token_zones": {
+        "count": 1,
+        "locked": true
+      }
+    },
+    "maximum_hand_size": 10
+  },
+  "turn_system": {
+    "turn_order": [
+      "player_1",
+      "player_2"
+    ],
+    "phases": [
+      {
+        "order": 1,
+        "id": "roll",
+        "name": "Roll Phase",
+        "actions": [
+          {
+            "type": "roll_dice",
+            "default_dice_count": 8,
+            "modifiable_by_effects": true
+          },
+          {
+            "type": "apply_dice_results",
+            "results": {
+              "focus": "Add 1 Focus per Focus result unless modified by an effect.",
+              "defence": "Add 1 Defence per Defence result unless modified by an effect.",
+              "attack": "Add 1 Attack per Attack result unless modified by an effect."
+            }
+          }
+        ]
+      },
+      {
+        "order": 2,
+        "id": "draw",
+        "name": "Draw Phase",
+        "actions": [
+          {
+            "type": "draw_cards",
+            "count": 1,
+            "modifiable_by_effects": true
+          }
+        ],
+        "player_1_draws_on_first_turn": true
+      },
+      {
+        "order": 3,
+        "id": "standby",
+        "name": "Standby Phase",
+        "actions": [
+          {
+            "type": "resolve_lingering_effects"
+          },
+          {
+            "type": "recalculate_stats"
+          },
+          {
+            "type": "validate_continuous_conditions"
+          }
+        ]
+      },
+      {
+        "order": 4,
+        "id": "action",
+        "name": "Action Phase",
+        "actions": [
+          "summon_beast",
+          "summon_magic_token",
+          "activate_ritual_card",
+          "activate_card_or_token_effect",
+          "declare_beast_attack",
+          "declare_player_direct_attack",
+          "sacrifice_valid_object",
+          "perform_effect_granted_action"
+        ]
+      },
+      {
+        "order": 5,
+        "id": "end",
+        "name": "End Phase",
+        "actions": [
+          {
+            "type": "declare_turn_end"
+          },
+          {
+            "type": "reset_turn_limited_counters"
+          },
+          {
+            "type": "pass_turn_to_opponent"
+          }
+        ]
+      }
+    ]
+  },
+  "resources": {
+    "hp": {
+      "starting_value": 100,
+      "minimum_value": 0,
+      "maximum_value": null,
+      "loss_condition_at_or_below": 0
+    },
+    "attack": {
+      "starting_value": 0,
+      "minimum_value": 0,
+      "maximum_value": 12,
+      "gained_from": [
+        "attack_dice_results",
+        "card_effects"
+      ],
+      "spent_when": "A player declares a direct attack and chooses an attack amount.",
+      "persists_between_turns": true
+    },
+    "defence": {
+      "starting_value": 0,
+      "minimum_value": 0,
+      "maximum_value": null,
+      "gained_from": [
+        "defence_dice_results",
+        "card_effects"
+      ],
+      "purpose": "Absorbs eligible player damage before HP.",
+      "persists_between_turns": true
+    },
+    "focus": {
+      "starting_value": 0,
+      "minimum_value": 0,
+      "maximum_value": 50,
+      "gained_from": [
+        "focus_dice_results",
+        "card_effects"
+      ],
+      "spent_on": [
+        "beast_summon_costs",
+        "magic_token_summon_costs",
+        "ritual_activation_costs",
+        "effect_activation_costs",
+        "maintenance_costs_when_specified"
+      ],
+      "persists_between_turns": true
+    }
+  },
+  "dice": {
+    "dice_per_player": 8,
+    "sides_per_die": 6,
+    "default_roll_count": 8,
+    "roll_frequency": "once_during_each_players_roll_phase",
+    "modifiable_by_effects": true,
+    "faces": [
+      {
+        "id": "attack",
+        "face_count": 2,
+        "probability": "1/3",
+        "default_value_per_result": 1,
+        "destination": "player.attack"
+      },
+      {
+        "id": "defence",
+        "face_count": 2,
+        "probability": "1/3",
+        "default_value_per_result": 1,
+        "destination": "player.defence"
+      },
+      {
+        "id": "focus",
+        "face_count": 2,
+        "probability": "1/3",
+        "default_value_per_result": 1,
+        "destination": "player.focus"
+      }
+    ],
+    "face_distribution": {
+      "attack": 2,
+      "defence": 2,
+      "focus": 2
+    }
+  },
+  "zones": {
+    "deck": {
+      "owner_specific": true,
+      "maximum_cards": 60,
+      "minimum_cards": 40
+    },
+    "hand": {
+      "owner_specific": true,
+      "maximum_cards": 10,
+      "overflow_rule": "When one or more cards are added to a player's hand and the hand contains more than 10 cards, that player must immediately choose and banish cards from their hand until exactly 10 cards remain.",
+      "overflow_timing": "immediately_after_the_card_addition_finishes",
+      "overflow_choice": "affected_player",
+      "overflow_destination": "owner.banished_zone",
+      "overflow_is_destruction": false,
+      "overflow_is_sacrifice": false,
+      "draw_is_considered_successful": true
+    },
+    "banished_zone": {
+      "owner_specific": true,
+      "contains": [
+        "destroyed_cards",
+        "resolved_instant_rituals",
+        "other_banished_objects"
+      ]
+    },
+    "beast_zones": {
+      "owner_specific": true,
+      "capacity": 4,
+      "allowed_objects": [
+        "beast_card"
+      ],
+      "rules": [
+        "A Beast must occupy a Beast Zone to declare an attack.",
+        "Most Beast effects require the Beast to be in a Beast Zone unless the effect states otherwise."
+      ]
+    },
+    "ritual_zones": {
+      "owner_specific": true,
+      "capacity": 2,
+      "allowed_objects": [
+        "recurring_ritual_card"
+      ]
+    },
+    "active_magic_token_zones": {
+      "owner_specific": true,
+      "capacity": 4,
+      "allowed_objects": [
+        "magic_token"
+      ],
+      "rules": [
+        "Magic Token effects are active or activatable only while the token occupies an Active Zone.",
+        "When a Magic Token leaves its Active Zone, its active and recurring effects are cancelled unless an effect states otherwise."
+      ]
+    },
+    "reserve_beast_zone": {
+      "owner_specific": true,
+      "capacity": 1,
+      "allowed_objects": [
+        "beast_card"
+      ],
+      "locked_by_default": true,
+      "when_unlocked": {
+        "functions_as": "additional_beast_zone",
+        "beasts_can_attack": true,
+        "beast_effects_function_normally": true
+      },
+      "unlock_method": "explicit_rule_or_card_effect"
+    },
+    "reserve_magic_token_zone": {
+      "owner_specific": true,
+      "capacity": 1,
+      "allowed_objects": [
+        "magic_token"
+      ],
+      "locked_by_default": true,
+      "when_unlocked": {
+        "functions_as": "additional_active_magic_token_zone",
+        "magic_token_effects_function_normally": true
+      },
+      "unlock_method": "explicit_rule_or_card_effect",
+      "interpretation_status": "inferred_from_reserve_beast_zone_rule"
+    },
+    "magic_token_inventory": {
+      "owner_specific": true,
+      "description": "Source zone or inventory from which Magic Tokens are normally summoned.",
+      "capacity": null,
+      "default_selection_size": 25,
+      "selection_timing": "before_match",
+      "source": "player_owned_magic_token_pool",
+      "exact_size_configurable": false,
+      "selection_size": 25,
+      "minimum_selection_size": 25,
+      "maximum_selection_size": 25,
+      "duplicates_allowed": false,
+      "maximum_copies_per_token_id": 1,
+      "construction_rule": "Each player must register exactly 25 distinct Magic Tokens in their Magic Token inventory before the match begins."
+    }
+  },
+  "card_types": {
+    "beast": {
+      "description": "Monster or warrior card used to battle Beasts or attack an opponent.",
+      "required_fields": [
+        "id",
+        "name",
+        "artwork_reference",
+        "level",
+        "faction",
+        "summon_cost",
+        "summon_conditions",
+        "effects",
+        "attack"
+      ],
+      "field_schema": {
+        "id": "string",
+        "name": "string",
+        "artwork_reference": "string_or_null",
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "faction": {
+          "type": "string",
+          "examples": [
+            "Dark",
+            "Divine",
+            "Chaos",
+            "Cyber"
+          ]
+        },
+        "summon_cost": {
+          "type": "cost_object",
+          "example": {
+            "focus": 3
+          }
+        },
+        "summon_conditions": {
+          "type": "condition_array",
+          "example": [
+            {
+              "type": "minimum_objects_in_zone",
+              "object_type": "magic_token",
+              "zone": "active_magic_token_zones",
+              "minimum": 2
+            }
+          ]
+        },
+        "effects": {
+          "type": "effect_array"
+        },
+        "attack": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "attack_limit_per_turn": 1,
+      "attack_limit_modifiable_by_effects": true
+    },
+    "ritual": {
+      "description": "Spell or effect card used as an instant effect or recurring field effect.",
+      "required_fields": [
+        "id",
+        "name",
+        "artwork_reference",
+        "mode",
+        "activation_cost",
+        "activation_conditions",
+        "effects"
+      ],
+      "modes": [
+        "instant",
+        "recurring"
+      ],
+      "field_schema": {
+        "id": "string",
+        "name": "string",
+        "artwork_reference": "string_or_null",
+        "mode": {
+          "type": "enum",
+          "values": [
+            "instant",
+            "recurring"
+          ]
+        },
+        "activation_cost": {
+          "type": "cost_object"
+        },
+        "activation_conditions": {
+          "type": "condition_array"
+        },
+        "effects": {
+          "type": "effect_array"
+        }
+      }
+    },
+    "magic_token": {
+      "description": "Summonable token with passive, recurring, or activated effects.",
+      "required_fields": [
+        "id",
+        "name",
+        "summon_cost",
+        "summon_conditions",
+        "effects"
+      ],
+      "effect_availability_condition": "token.zone in ['active_magic_token_zones', 'reserve_magic_token_zone_if_rules_allow']"
+    }
+  },
+  "effects": {
+    "definition": "A passive, lingering, triggered, or intentionally activated event generated by a Beast, Ritual, Magic Token, or another game rule.",
+    "types": [
+      "passive",
+      "lingering",
+      "triggered",
+      "activated",
+      "instant",
+      "recurring",
+      "replacement",
+      "continuous"
+    ],
+    "generic_schema": {
+      "id": "string",
+      "source_id": "string",
+      "type": "effect_type",
+      "trigger": "trigger_definition_or_null",
+      "activation_cost": "cost_object_or_null",
+      "activation_conditions": "condition_array",
+      "targets": "target_definition",
+      "resolution_steps": "ordered_action_array",
+      "duration": "duration_definition",
+      "optional": "boolean"
+    },
+    "resolution_rules": [
+      "Passive and continuous recurring effects apply automatically without using the stack.",
+      "Mandatory triggered effects are automatically detected and placed on the stack after the current atomic event completes.",
+      "Optional triggered and activated effects require a legal controller decision.",
+      "Activated effects require all costs, conditions, timing permissions, and targets to be legal.",
+      "The stack resolves last-in-first-out after both players pass consecutively.",
+      "Lingering effects resolve at their stated timing; if no timing is stated, they resolve during Standby.",
+      "Continuous conditions are revalidated whenever relevant game state changes."
+    ],
+    "default_duration_rule": {
+      "rule": "Unless an effect specifies another duration, an effect generated by a field object remains active while its source remains face-up and in a valid field zone.",
+      "ends_when": [
+        "the source leaves its valid field zone",
+        "the source is destroyed, sacrificed, or banished",
+        "the source is negated",
+        "the source no longer satisfies a continuously required condition"
+      ]
+    },
+    "stack_system": {
+      "enabled": true,
+      "resolution_order": "last_in_first_out",
+      "response_legality": "A player may respond only when a rule or effect permits a response at that timing and all activation conditions, costs, and target requirements are satisfied.",
+      "priority": {
+        "initial_priority_holder": "active_player",
+        "alternates_between_players": true,
+        "consecutive_passes_required_to_resolve_top_item": 2,
+        "empty_stack_and_two_consecutive_passes": "advance the phase or complete the current timing window",
+        "after_stack_item_resolves": [
+          "perform state-based checks",
+          "recalculate continuous and passive effects",
+          "collect newly triggered effects",
+          "place simultaneous triggers using APNAP ordering",
+          "check win and loss conditions",
+          "return priority to the active player"
+        ]
+      },
+      "effect_type_handling": {
+        "passive_continuous": {
+          "automatic": true,
+          "uses_stack": false,
+          "rule": "Applies immediately while its source and conditions remain valid; it is recalculated whenever relevant state changes."
+        },
+        "recurring_continuous": {
+          "automatic": true,
+          "uses_stack": false,
+          "rule": "Applies continuously while its recurring source remains in a valid zone and all continuous conditions remain satisfied."
+        },
+        "mandatory_triggered": {
+          "automatic": true,
+          "uses_stack": true,
+          "placement": "Placed after the current atomic action or resolving stack item has fully completed."
+        },
+        "optional_triggered": {
+          "automatic_detection": true,
+          "uses_stack": true,
+          "controller_may_decline": true
+        },
+        "activated": {
+          "automatic": false,
+          "uses_stack": true,
+          "requires_priority": true
+        },
+        "instant_ritual": {
+          "automatic": false,
+          "uses_stack": true,
+          "requires_priority_or_explicit_response_timing": true
+        }
+      },
+      "simultaneous_trigger_ordering": {
+        "method": "active_player_non_active_player",
+        "abbreviation": "APNAP",
+        "status": "recommended_default_pending_designer_confirmation",
+        "steps": [
+          "Complete the action or stack item that caused the triggers.",
+          "Resolve immediate state-based checks.",
+          "Apply or recalculate continuous passive and recurring effects.",
+          "Collect every effect triggered by the same event.",
+          "The active player chooses the order of all triggers they control and places them on the stack.",
+          "The non-active player chooses the order of all triggers they control and places them on the stack.",
+          "Resolve the completed stack last-in-first-out."
+        ],
+        "result": "Because the non-active player's triggers are placed last, they normally resolve first.",
+        "same_controller_order": "chosen_by_that_effects_controller",
+        "deterministic_fallback": [
+          "mandatory effects before optional effects",
+          "field zones from lowest numbered zone to highest",
+          "oldest source timestamp first",
+          "lexicographically lowest effect id first"
+        ]
+      },
+      "continuous_effect_layering": {
+        "purpose": "Deterministically resolve passive or recurring modifiers that do not use the stack.",
+        "layers_in_order": [
+          "base printed value",
+          "set or replace value effects",
+          "additive and subtractive modifiers",
+          "multiplicative and divisive modifiers",
+          "minimums, maximums, caps, and floors",
+          "prohibitions and cannot rules"
+        ],
+        "same_layer_tie_break": [
+          "explicit dependency order",
+          "older effect first",
+          "active player source first",
+          "lowest effect id first"
+        ],
+        "restriction_rule": "A 'cannot' restriction overrides a general permission unless the permission explicitly states that it overrides the restriction."
+      }
+    }
+  },
+  "summoning": {
+    "normal_summon": {
+      "beast_limit_per_turn": 1,
+      "magic_token_limit_per_turn": 1,
+      "requirements": [
+        "The relevant summon cost must be payable and paid.",
+        "All summon conditions must be met.",
+        "A valid destination zone must be available."
+      ],
+      "modifiable_by_effects": true
+    },
+    "spirit_summon": {
+      "beast_limit_per_turn": 3,
+      "magic_token_limit_per_turn": 2,
+      "requirements": [
+        "A valid Spirit Summon effect or permission must specify the object and source zone.",
+        "A valid destination zone must be available."
+      ],
+      "ignores_normal_summon_cost": true,
+      "ignores_normal_summon_conditions": true,
+      "possible_source_zones": [
+        "hand",
+        "deck",
+        "banished_zone"
+      ],
+      "modifiable_by_effects": true,
+      "availability": "only_when_an_explicit_effect_grants_a_spirit_summon"
+    },
+    "summoning_sickness": {
+      "enabled": false,
+      "rule": "A Beast may attack during the same turn it is summoned."
+    }
+  },
+  "combat": {
+    "legal_attack_sources": [
+      "beast",
+      "player"
+    ],
+    "target_priority": [
+      {
+        "priority": 1,
+        "target": "opponent_beasts",
+        "condition": "opponent has one or more attackable Beasts",
+        "bypass": "only_if_an_effect_explicitly_allows_bypass"
+      },
+      {
+        "priority": 2,
+        "target": "opponent_defence",
+        "condition": "opponent has no attackable Beasts",
+        "bypass": "only_if_an_effect_explicitly_allows_bypass"
+      },
+      {
+        "priority": 3,
+        "target": "opponent_hp",
+        "condition": "opponent has no attackable Beasts and opponent.defence <= 0",
+        "bypass": "only_if_an_effect_explicitly_allows_direct_hp_damage"
+      }
+    ],
+    "beast_attack": {
+      "attacks_per_beast_per_turn": 1,
+      "modifiable_by_effects": true,
+      "valid_targets": [
+        "opponent_beast",
+        "opponent_player_when_target_priority_allows"
+      ],
+      "beast_vs_beast_resolution": [
+        {
+          "condition": "attacker.attack > defender.attack",
+          "results": [
+            "destroy defender",
+            "deal attacker.attack - defender.attack as piercing damage to defender controller"
+          ]
+        },
+        {
+          "condition": "attacker.attack == defender.attack",
+          "results": [
+            "destroy attacker",
+            "destroy defender",
+            "deal no piercing damage"
+          ]
+        },
+        {
+          "condition": "attacker.attack < defender.attack",
+          "results": [
+            "destroy attacker",
+            "deal defender.attack - attacker.attack as piercing damage to attacker controller"
+          ]
+        }
+      ],
+      "target_selection": "If multiple opposing Beasts are legal targets, the attacking player may choose any one of them.",
+      "direct_player_attack": {
+        "damage_value": "attacking_beast.current_attack",
+        "rule": "When target priority permits a direct attack on the opponent, the Beast deals damage equal to its full current ATK.",
+        "damage_path": [
+          "opponent.defence",
+          "opponent.hp"
+        ]
+      }
+    },
+    "player_direct_attack": {
+      "description": "An attack performed using points from the player's Attack meter rather than a Beast.",
+      "attacks_per_turn": "unlimited_while_attack_points_remain",
+      "minimum_attack_spend": 1,
+      "maximum_attack_spend": "min(player.attack, 12)",
+      "player_selects_attack_amount": true,
+      "valid_targets": [
+        "opponent_beast",
+        "opponent_player_when_target_priority_allows"
+      ],
+      "against_beast_resolution": [
+        {
+          "condition": "spent_attack > target_beast.attack",
+          "results": [
+            "destroy target beast",
+            "deal spent_attack - target_beast.attack as piercing damage to target beast controller"
+          ]
+        },
+        {
+          "condition": "spent_attack == target_beast.attack",
+          "results": [
+            "destroy target beast",
+            "deal no piercing damage"
+          ]
+        },
+        {
+          "condition": "spent_attack < target_beast.attack",
+          "results": [
+            "target beast survives",
+            "subtract the full spent_attack amount from the attacking player's Attack meter",
+            "deal target_beast.attack - spent_attack as counter damage to the attacking player",
+            "counter damage reduces the attacking player's Defence before HP",
+            "the attacking player's own Beasts do not intercept this counter damage"
+          ],
+          "status": "confirmed"
+        }
+      ],
+      "against_player_resolution": [
+        "Subtract the chosen attack amount from the attacker's Attack meter.",
+        "Apply damage according to Beast, Defence, and HP target priority."
+      ],
+      "target_selection": "If multiple opposing Beasts are legal targets, the attacking player may choose any one of them."
+    },
+    "damage_application": {
+      "default_player_damage_order": [
+        "beasts",
+        "defence",
+        "hp"
+      ],
+      "beasts_as_damage_buffer": false,
+      "clarification": "Beasts must normally be selected as attack targets first; damage does not automatically spill through all Beasts unless piercing rules or effects allow it.",
+      "defence_absorption": {
+        "rule": "Eligible damage reduces Defence before HP.",
+        "overflow": "Any remaining damage after Defence reaches 0 is dealt to HP."
+      },
+      "piercing_damage": {
+        "definition": "Damage equal to the positive difference between opposing attack values when a Beast is destroyed in combat.",
+        "default_destination": "destroyed_beast_controller",
+        "applies_to_defence_before_hp": true,
+        "bypass_defence": false,
+        "examples": [
+          {
+            "attacker_type": "beast",
+            "attacker_attack": 12,
+            "defender_type": "beast",
+            "defender_attack": 10,
+            "destroyed": "defender",
+            "piercing_damage": 2,
+            "recipient": "defender_controller"
+          },
+          {
+            "attacker_type": "beast",
+            "attacker_attack": 10,
+            "defender_type": "beast",
+            "defender_attack": 12,
+            "destroyed": "attacker",
+            "piercing_damage": 2,
+            "recipient": "attacker_controller"
+          },
+          {
+            "attacker_type": "player",
+            "spent_attack": 8,
+            "defender_type": "beast",
+            "defender_attack": 5,
+            "destroyed": "defender",
+            "piercing_damage": 3,
+            "recipient": "defender_controller"
+          }
+        ],
+        "confirmed": true
+      }
+    }
+  },
+  "ritual_rules": {
+    "instant": {
+      "origin_zone": "hand",
+      "requirements": [
+        "Activation cost can be paid.",
+        "All activation conditions are met.",
+        "All required targets are legal."
+      ],
+      "resolution": [
+        "Pay activation costs.",
+        "Resolve effect.",
+        "Send Ritual card to banished zone unless an effect specifies otherwise."
+      ]
+    },
+    "recurring": {
+      "destination_zone": "ritual_zones",
+      "requirements": [
+        "Activation cost can be paid.",
+        "All activation conditions are met.",
+        "An open Ritual Zone is available."
+      ],
+      "continuous_validation": true,
+      "invalid_condition_result": [
+        "Destroy the Ritual card immediately.",
+        "Cancel all effects generated by that Ritual card unless an effect specifies otherwise."
+      ],
+      "activation_visibility": "face_up",
+      "activation_timing": "immediate_when_legally_played"
+    },
+    "setting": {
+      "supported": false,
+      "rule": "Ritual cards are not set face-down. When legally played, they are activated immediately."
+    }
+  },
+  "object_state_changes": {
+    "destroy": {
+      "definition": "Forcibly send an object to its owner's banished zone without the owner's voluntary intention.",
+      "valid_objects": [
+        "beast_card",
+        "ritual_card",
+        "magic_token"
+      ],
+      "destination": "owner.banished_zone",
+      "event_name": "destroyed",
+      "distinct_from_sacrifice": true
+    },
+    "sacrifice": {
+      "definition": "Voluntarily or mandatorily send an eligible controlled object as a cost or effect.",
+      "destination": "owner.banished_zone",
+      "valid_sources": {
+        "beast_card": [
+          "field",
+          "hand_if_effect_allows",
+          "deck_if_effect_allows"
+        ],
+        "ritual_card": [
+          "field",
+          "hand_if_effect_allows",
+          "deck_if_effect_allows"
+        ],
+        "magic_token": [
+          "active_magic_token_zones"
+        ]
+      },
+      "event_name": "sacrificed",
+      "distinct_from_destroy": true
+    },
+    "banish": {
+      "definition": "Move an object to its owner's banished zone.",
+      "destination": "owner.banished_zone"
+    },
+    "trigger_rule": "Effects that trigger on destruction do not trigger on sacrifice, and effects that trigger on sacrifice do not trigger on destruction, unless the effect explicitly references both events."
+  },
+  "turn_limits": {
+    "normal_beast_summons": 1,
+    "normal_magic_token_summons": 1,
+    "spirit_beast_summons": 3,
+    "spirit_magic_token_summons": 2,
+    "beast_attacks_per_beast": 1,
+    "player_direct_attacks": "unlimited_subject_to_attack_meter",
+    "reset_timing": "start_or_end_of_controlling_players_turn",
+    "modifiable_by_effects": true
+  },
+  "validation_rules": [
+    {
+      "id": "focus_cap",
+      "condition": "player.focus > 50",
+      "action": "set player.focus to 50"
+    },
+    {
+      "id": "attack_cap",
+      "condition": "player.attack > 12",
+      "action": "set player.attack to 12"
+    },
+    {
+      "id": "zone_capacity",
+      "condition": "objects_in_zone > zone.capacity",
+      "action": "reject the action unless an effect explicitly changes capacity"
+    },
+    {
+      "id": "cost_payment",
+      "condition": "player cannot fully pay a mandatory cost",
+      "action": "activation or summon is illegal"
+    },
+    {
+      "id": "continuous_ritual_condition",
+      "condition": "recurring ritual activation condition becomes false",
+      "action": "destroy ritual immediately and cancel its generated effects"
+    },
+    {
+      "id": "magic_token_effect_location",
+      "condition": "magic token leaves an Active Zone",
+      "action": "cancel effects originating from that token unless otherwise specified"
+    },
+    {
+      "id": "non_negative_values",
+      "condition": "any HP, player Attack, Defence, Focus, or Beast ATK value would become less than 0",
+      "action": "set that value to 0 after applying the change"
+    },
+    {
+      "id": "hand_size_limit",
+      "condition": "player.hand.card_count > 10",
+      "action": "The affected player chooses and banishes cards from their hand until player.hand.card_count == 10.",
+      "timing": "immediate_state_based_check",
+      "counts_as_destroyed": false,
+      "counts_as_sacrificed": false
+    },
+    {
+      "id": "magic_token_inventory_construction",
+      "condition": "magic_token_inventory.count != 25 or magic_token_inventory contains duplicate token ids",
+      "action": "reject_match_setup_until_inventory_contains_exactly_25_distinct_magic_tokens"
+    }
+  ],
+  "example_cards": {
+    "beast": {
+      "id": "chaos_dragon",
+      "name": "Chaos Dragon",
+      "artwork_reference": null,
+      "level": 3,
+      "level_display": "3/5",
+      "faction": "Chaos",
+      "summon_cost": {
+        "focus": 3
+      },
+      "summon_conditions": [
+        {
+          "type": "minimum_objects_in_zone",
+          "object_type": "magic_token",
+          "zone": "active_magic_token_zones",
+          "minimum": 2
+        }
+      ],
+      "effects": [
+        {
+          "id": "chaos_dragon_normal_summon_bonus",
+          "type": "triggered",
+          "trigger": "on_normal_summon",
+          "activation_cost": null,
+          "activation_conditions": [],
+          "targets": [
+            "self"
+          ],
+          "resolution_steps": [
+            {
+              "action": "modify_stat",
+              "stat": "attack",
+              "amount": 3
+            }
+          ],
+          "duration": "while_source_remains_face_up_in_a_valid_beast_zone",
+          "optional": false,
+          "ends_when_source_leaves_field": true
+        }
+      ],
+      "attack": 6
+    },
+    "ritual": {
+      "id": "magic_spell",
+      "name": "Magic Spell",
+      "artwork_reference": null,
+      "mode": "undefined",
+      "recurring": null,
+      "activation_cost": {
+        "focus": 3
+      },
+      "activation_conditions": [
+        {
+          "type": "minimum_objects_controlled",
+          "object_type": "beast_card",
+          "minimum": 1
+        }
+      ],
+      "effects": [
+        {
+          "id": "magic_spell_attack_gain",
+          "type": "activated",
+          "trigger": "on_activation",
+          "activation_cost": null,
+          "activation_conditions": [],
+          "targets": [
+            "controller"
+          ],
+          "resolution_steps": [
+            {
+              "action": "modify_resource",
+              "resource": "attack",
+              "amount": 5
+            }
+          ],
+          "duration": "permanent_until_spent_or_modified",
+          "optional": false
+        }
+      ]
+    }
+  },
+  "agent_execution_policy": {
+    "rule_priority": [
+      "explicit_card_effect",
+      "explicit_game_rule",
+      "general_game_rule",
+      "default_resolution_rule"
+    ],
+    "conflict_resolution": "A specific card effect overrides a general game rule when the effect explicitly states the exception.",
+    "illegal_action_handling": {
+      "action": "reject_action",
+      "return": [
+        "reason",
+        "failed_conditions",
+        "unpaid_costs",
+        "legal_alternatives_when_available"
+      ]
+    },
+    "undefined_rule_handling": {
+      "action": "reject_undefined_action_and_log_missing_rule",
+      "must_not": "invent or permanently add a rule during live play",
+      "ruleset_status": "no_known_outstanding_rules_in_schema_version_1.2.0"
+    },
+    "state_update_order": [
+      "validate_action_and_timing",
+      "select_and_lock_targets",
+      "pay_costs",
+      "place_action_or_effect_on_stack",
+      "open_response_priority_window",
+      "after_two_consecutive_passes_resolve_top_stack_item",
+      "execute_resolution_steps_in_order",
+      "apply_damage_and_zone_changes",
+      "perform_state_based_checks",
+      "recalculate_passive_and_continuous_effects",
+      "collect_triggered_effects",
+      "place_simultaneous_triggers_using_APNAP",
+      "check_win_and_loss_conditions",
+      "record_action_log",
+      "return_priority_or_advance_phase"
+    ]
+  },
+  "unresolved_rules": [],
+  "rule_decision_log": [
+    {
+      "id": 1,
+      "topic": "dice_face_distribution",
+      "status": "resolved",
+      "decision": "Each six-sided die has 2 Attack, 2 Defence, and 2 Focus faces."
+    },
+    {
+      "id": 2,
+      "topic": "first_turn_draw",
+      "status": "resolved",
+      "decision": "Player 1 draws during their first Draw Phase."
+    },
+    {
+      "id": 3,
+      "topic": "deck_minimum",
+      "status": "resolved",
+      "decision": "Deck size is 40 to 60 cards."
+    },
+    {
+      "id": 4,
+      "topic": "empty_deck",
+      "status": "resolved",
+      "decision": "A player loses immediately when required to draw but unable to do so."
+    },
+    {
+      "id": 5,
+      "topic": "hand_limit",
+      "status": "resolved",
+      "decision": "Maximum hand size is 10. After cards are added, the affected player immediately chooses and banishes excess cards until 10 remain."
+    },
+    {
+      "id": 6,
+      "topic": "underpowered_player_attack",
+      "status": "resolved",
+      "decision": "The attacking player takes damage equal to the ATK difference."
+    },
+    {
+      "id": 7,
+      "topic": "multiple_beast_targeting",
+      "status": "resolved",
+      "decision": "The attacker may choose any legal opposing Beast."
+    },
+    {
+      "id": 8,
+      "topic": "beast_direct_attack_damage",
+      "status": "resolved",
+      "decision": "A direct Beast attack deals its full current ATK."
+    },
+    {
+      "id": 9,
+      "topic": "piercing_vs_defence",
+      "status": "resolved",
+      "decision": "Piercing damage hits Defence before HP."
+    },
+    {
+      "id": 10,
+      "topic": "responses_and_stack",
+      "status": "resolved",
+      "decision": "Legal responses use a last-in-first-out stack; passive and continuous recurring effects are automatic."
+    },
+    {
+      "id": 11,
+      "topic": "simultaneous_effect_ordering",
+      "status": "recommended_pending_confirmation",
+      "decision": "Use APNAP placement followed by last-in-first-out resolution."
+    },
+    {
+      "id": 12,
+      "topic": "summoning_sickness",
+      "status": "resolved",
+      "decision": "There is no summoning sickness; Beasts may attack the turn they are summoned."
+    },
+    {
+      "id": 13,
+      "topic": "spirit_summon_permission",
+      "status": "resolved",
+      "decision": "Spirit Summons are available only when an effect grants them."
+    },
+    {
+      "id": 14,
+      "topic": "reserve_zone_behaviour",
+      "status": "resolved_with_interpretation",
+      "decision": "An unlocked reserve Beast zone functions as an additional Beast zone; the reserve token zone is interpreted analogously."
+    },
+    {
+      "id": 15,
+      "topic": "magic_token_inventory",
+      "status": "resolved",
+      "decision": "Each player registers exactly 25 distinct Magic Tokens before the match; duplicate token ids are not allowed."
+    },
+    {
+      "id": 16,
+      "topic": "sacrifice_vs_destroy",
+      "status": "resolved",
+      "decision": "Sacrifice and destruction are distinct trigger events."
+    },
+    {
+      "id": 17,
+      "topic": "stat_floor",
+      "status": "resolved",
+      "decision": "Game values cannot become negative; the floor is 0."
+    },
+    {
+      "id": 18,
+      "topic": "ritual_setting",
+      "status": "resolved",
+      "decision": "There is no set mechanic; Ritual cards activate immediately."
+    },
+    {
+      "id": 19,
+      "topic": "default_effect_duration",
+      "status": "resolved",
+      "decision": "A field-source effect lasts while its source remains valid on the field unless specified otherwise."
+    }
+  ],
+  "changelog": {
+    "from_version": "1.1.0",
+    "to_version": "1.2.0",
+    "summary": "Finalised hand overflow and Magic Token inventory construction, removed the remaining design-question section, and set unresolved_rules to an empty array.",
+    "changes": [
+      "A hand may temporarily exceed 10 only while a card-addition event is completing; the affected player then immediately banishes chosen cards until 10 remain.",
+      "Each player must register exactly 25 distinct Magic Tokens; duplicates are prohibited."
+    ]
+  }
+}
