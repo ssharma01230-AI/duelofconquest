@@ -20,6 +20,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "src", "duel.html")
 OUT = os.path.join(ROOT, "dist", "duel.html")
 ASSETS = os.path.join(ROOT, "assets")
+CARD_LIBRARY = os.path.join(ROOT, "src", "card-library.generated.json")
 
 
 def b64(path):
@@ -44,6 +45,11 @@ def main():
         html = fh.read()
 
     sprites = {n: asset("sprites", n + ".png") for n in SPRITE_NAMES}
+    with open(CARD_LIBRARY, encoding="utf-8") as fh:
+        card_library = json.load(fh)
+    for card in card_library.values():
+        art_file = card.pop("artFile")
+        card["art"] = "data:image/jpeg;base64," + asset(*art_file.split("/"))
 
     replacements = {
         # typography
@@ -58,7 +64,12 @@ def main():
         "__ART_UPPER__": asset("ui", "art_upper.png"),
         "__ART_LOWER__": asset("ui", "art_lower.png"),
         "__ART_METERS__": asset("ui", "art_meters.png"),
+        "__RIVAL_METERS_CLEAN__": asset("ui", "rival_meters_clean.png"),
+        "__RIGHT_TURN_SLAB__": asset("ui", "right_turn_slab.png"),
+        "__RIGHT_CONTROL_SLAB__": asset("ui", "right_control_slab.png"),
         "__ART_RZONE__": asset("ui", "rivalzone_frame.png"),
+        "__MARIA_ART__": asset("cards", "maria_angel_of_light.png"),
+        "__CARD_LIBRARY__": json.dumps(card_library, ensure_ascii=False, separators=(",", ":")),
         # particle atlas, injected as a JSON object literal
         "__SPRITES__": json.dumps(sprites),
     }

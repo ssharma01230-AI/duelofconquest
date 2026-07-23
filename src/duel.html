@@ -53,7 +53,7 @@ canvas,svg{display:block}
 #ambient{position:absolute;inset:0;pointer-events:none}
 
 /* ===== BOARD ===== */
-#board3d{position:absolute;left:250px;top:34px;width:940px;height:600px;perspective:1500px;perspective-origin:50% 30%}
+#board3d{position:absolute;left:276px;top:34px;width:914px;height:600px;perspective:1500px;perspective-origin:50% 30%}
 #board{
   position:absolute;inset:0;transform:rotateX(27deg);transform-origin:50% 58%;
 }
@@ -89,17 +89,20 @@ canvas,svg{display:block}
 /* card back */
 .cardback{
   background:
-    radial-gradient(circle at 50% 46%, rgba(201,162,39,.14), transparent 60%),
-    linear-gradient(160deg,#1a1e12,#10130a 70%);
-  border:1px solid rgba(201,162,39,.4);border-radius:inherit;
-  box-shadow:inset 0 0 0 2px #0a0c06, inset 0 0 0 3px rgba(201,162,39,.25);
+    radial-gradient(circle at 50% 48%,rgba(201,162,39,.18),transparent 36%),
+    radial-gradient(circle at 50% 48%,rgba(7,9,5,.15),rgba(5,7,4,.92) 72%),
+    linear-gradient(145deg,#181d12,#080b07 52%,#12160d);
+  border:1px solid rgba(226,188,70,.62);border-radius:inherit;
+  box-shadow:inset 0 0 0 2px #060704,inset 0 0 0 3px rgba(201,162,39,.42),inset 0 0 18px rgba(0,0,0,.82),0 5px 12px rgba(0,0,0,.65);
   position:relative;overflow:hidden;
 }
 .cardback::before{
-  content:"";position:absolute;left:50%;top:50%;width:58%;aspect-ratio:1;transform:translate(-50%,-50%);
-  background:center/contain no-repeat url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26" fill="none"><path d="M13 1L17 9L25 13L17 17L13 25L9 17L1 13L9 9Z" stroke="%23c9a227" stroke-width="1.2" fill="rgba(201,162,39,.14)"/><circle cx="13" cy="13" r="3" fill="%23c9a227"/></svg>');
-  opacity:.9;
+  content:"";position:absolute;left:50%;top:49%;width:69%;aspect-ratio:1;transform:translate(-50%,-50%);
+  background:center/contain no-repeat url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"><defs><linearGradient id="g" x1="18" y1="14" x2="82" y2="88" gradientUnits="userSpaceOnUse"><stop stop-color="%23fff0a3"/><stop offset=".36" stop-color="%23d8aa2f"/><stop offset=".7" stop-color="%23866512"/><stop offset="1" stop-color="%23f0d46d"/></linearGradient></defs><circle cx="50" cy="50" r="31" stroke="url(%23g)" stroke-width="1.5"/><circle cx="50" cy="50" r="22" stroke="%23a47a18" stroke-width=".8" stroke-dasharray="2 3"/><path d="M50 4l8 30 38 16-38 16-8 30-8-30L4 50l38-16L50 4Z" stroke="url(%23g)" stroke-width="1.8" fill="%23c9a227" fill-opacity=".08"/><path d="M50 18l5 22 27-4-22 14 22 14-27-4-5 22-5-22-27 4 22-14-22-14 27 4 5-22Z" stroke="%23d6ad3b" stroke-width="1" fill="%23090b07"/><path d="M50 35l15 15-15 15-15-15 15-15Z" fill="url(%23g)" stroke="%23fff0a3" stroke-width="1"/><path d="M50 42l8 8-8 8-8-8 8-8Z" fill="%2312170d"/><circle cx="50" cy="50" r="3" fill="%23f8df78"/><g stroke="%23b78c22" stroke-width="1"><path d="M23 15c7 1 10 4 12 9M77 15c-7 1-10 4-12 9M23 85c7-1 10-4 12-9M77 85c-7-1-10-4-12-9"/></g></svg>');
+  filter:drop-shadow(0 0 6px rgba(223,182,62,.46));opacity:.94;
 }
+.cardback::after{content:"";position:absolute;inset:7%;border:1px solid rgba(201,162,39,.22);border-radius:5%;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.7);pointer-events:none}
 
 /* ===== BOARD MINI CARDS ===== */
 .mini{
@@ -164,6 +167,9 @@ canvas,svg{display:block}
   box-shadow:0 0 16px rgba(240,218,140,.45), inset 0 0 0 1px rgba(240,218,140,.5);
   animation:handGlow 2s ease-in-out infinite;
 }
+.handcard.selected{transform:rotate(0deg) translateY(-68px) scale(1.14);z-index:41;filter:none}
+.handcard.selected::after{content:"";position:absolute;inset:-4px;border-radius:12px;pointer-events:none;
+  border:2px solid #f0da8c;box-shadow:0 0 28px rgba(240,218,140,.78),inset 0 0 0 1px rgba(255,248,205,.55)}
 @keyframes handGlow{50%{box-shadow:0 0 26px rgba(240,218,140,.7), inset 0 0 0 1px rgba(240,218,140,.8)}}
 .handcard:hover{transform:rotate(0deg) translateY(-58px) scale(1.13);z-index:40;filter:none}
 #handRival{position:absolute;left:50%;top:-64px;transform:translateX(-50%);display:flex;z-index:5}
@@ -205,7 +211,7 @@ canvas,svg{display:block}
 .el-umbral{--el:#983a63;--el-bright:#ec92b8;--el-soft:rgba(194,78,127,.4)}
 
 /* ===== SIDE COLUMNS ===== */
-#leftCol{position:absolute;left:12px;top:12px;bottom:12px;width:238px;display:flex;flex-direction:column;gap:9px;z-index:20}
+#leftCol{position:absolute;left:12px;top:12px;bottom:12px;width:264px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:9px;z-index:20}
 #rightCol{position:absolute;right:12px;top:12px;bottom:12px;width:220px;display:flex;flex-direction:column;gap:9px;z-index:20}
 .panelbox{
   background:linear-gradient(172deg,rgba(28,33,20,.92),rgba(14,16,10,.9));
@@ -235,7 +241,7 @@ canvas,svg{display:block}
 .meter .track{flex:1;height:7px;border-radius:4px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.07);overflow:hidden}
 .meter .fill{display:block;height:100%;border-radius:4px;background:var(--m);width:0%;transition:width .6s cubic-bezier(.2,.8,.3,1);box-shadow:0 0 8px var(--m)}
 .meter b{font-family:var(--display);font-weight:700;font-size:10px;color:var(--vellum);font-variant-numeric:tabular-nums;min-width:33px;text-align:right}
-.m-attack{--m:#e0563c}.m-focus{--m:#e2a13b}.m-defence{--m:#8f6fde}.m-health{--m:#c43b3b}
+.m-attack{--m:#962f2f}.m-focus{--m:#3f8ed8}.m-defence{--m:#4da968}.m-health{--m:#d94343}
 .dicegrid{display:grid;gap:6px;align-content:center;justify-content:center}
 .dicegrid.d4{grid-template-columns:repeat(2,27px)}
 .dicegrid.d8{grid-template-columns:repeat(4,40px);padding:2px 0 4px}
@@ -280,43 +286,44 @@ canvas,svg{display:block}
 
 /* ===== RIGHT COLUMN CONTROLS ===== */
 #turnMedal{
-  display:block;width:100%;text-align:center;background:linear-gradient(172deg,rgba(28,33,20,.9),rgba(14,16,10,.88));
-  border:1px solid rgba(201,162,39,.3);border-radius:10px;padding:12px 10px 13px;
-  box-shadow:0 10px 26px -10px rgba(0,0,0,.8);transition:all .2s;cursor:default;
+  display:block;width:100%;height:64px;flex:none;text-align:center;
+  background:center/100% 100% no-repeat url(data:image/png;base64,__RIGHT_TURN_SLAB__);
+  border:0;border-radius:0;padding:10px 10px 11px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.55));transition:all .2s;cursor:default;color:inherit;
 }
-#turnMedal.endable{cursor:pointer;border-color:rgba(240,218,140,.65)}
-#turnMedal.endable:hover{background:linear-gradient(172deg,rgba(46,52,31,.95),rgba(20,23,14,.9));box-shadow:0 0 24px -2px rgba(201,162,39,.5)}
+#turnMedal.endable{cursor:pointer;filter:drop-shadow(0 8px 12px rgba(0,0,0,.55)) drop-shadow(0 0 8px rgba(201,162,39,.32))}
+#turnMedal.endable:hover{filter:drop-shadow(0 8px 12px rgba(0,0,0,.55)) drop-shadow(0 0 12px rgba(240,218,140,.45));transform:translateY(-1px)}
 #turnNum{font-family:var(--display);font-weight:900;font-size:23px;letter-spacing:.1em;color:var(--gold-bright)}
 #turnWho{font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);font-weight:700;margin-top:2px}
 #rites{display:flex;flex-direction:column;gap:6px}
 .rite{
-  display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:7px;
-  border:1px solid var(--line-soft);background:rgba(16,19,12,.7);transition:all .3s;
+  display:flex;align-items:center;gap:10px;min-height:32px;padding:7px 12px;border-radius:0;
+  border:0;background:center/100% 100% no-repeat url(data:image/png;base64,__RIGHT_CONTROL_SLAB__);transition:all .3s;
+  filter:brightness(.68) saturate(.72);text-shadow:0 1px 2px #000;
 }
 .rite b{font-family:var(--display);font-weight:900;font-size:11px;color:var(--faint);letter-spacing:.1em;min-width:20px}
 .rite span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--faint)}
-.rite.on{border-color:rgba(201,162,39,.6);background:rgba(201,162,39,.1)}
+.rite.on{filter:brightness(1.06) saturate(.95) drop-shadow(0 0 5px rgba(201,162,39,.3))}
 .rite.on b{color:var(--gold-bright)}
 .rite.on span{color:var(--vellum)}
 #attackBtn{
   font-family:var(--body);font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;
-  padding:13px 10px;border-radius:6px;border:1px solid transparent;color:#171204;
-  background:linear-gradient(178deg,#f0da8c,#c9a227 60%,#a5821a);
-  box-shadow:0 4px 16px -4px rgba(201,162,39,.55), inset 0 1px 0 rgba(255,244,205,.7);
+  padding:11px 10px;border-radius:0;border:0;color:#f1e7ce;
+  background:center/100% 100% no-repeat url(data:image/png;base64,__RIGHT_CONTROL_SLAB__);
+  box-shadow:none;filter:brightness(1.12) drop-shadow(0 4px 8px rgba(0,0,0,.45));
   transition:all .2s;
 }
-#attackBtn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 22px -5px rgba(201,162,39,.65), inset 0 1px 0 rgba(255,244,205,.7)}
+#attackBtn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.25) drop-shadow(0 4px 10px rgba(201,162,39,.25))}
 #attackBtn:disabled{filter:saturate(.3) brightness(.6);cursor:default}
 #invBtn{
   font-family:var(--body);font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
-  padding:10px;border-radius:6px;border:1px solid rgba(201,162,39,.4);background:transparent;color:var(--gold-bright);transition:all .2s;
+  padding:9px;border-radius:0;border:0;background:center/100% 100% no-repeat url(data:image/png;base64,__RIGHT_CONTROL_SLAB__);color:var(--gold-bright);transition:all .2s;
 }
-#invBtn:hover{background:rgba(201,162,39,.12)}
+#invBtn:hover{filter:brightness(1.18)}
 #controlBtn{
   font-family:var(--body);font-weight:700;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
-  padding:8px;border-radius:6px;border:1px solid rgba(201,162,39,.3);background:rgba(201,162,39,.14);color:var(--gold-bright);transition:all .2s;
+  padding:8px;border-radius:0;border:0;background:center/100% 100% no-repeat url(data:image/png;base64,__RIGHT_CONTROL_SLAB__);color:var(--gold-bright);transition:all .2s;
 }
-#controlBtn:hover{background:rgba(201,162,39,.24)}
+#controlBtn:hover{filter:brightness(1.18)}
 
 /* ===== LOG ===== */
 #logPanel{flex:1;display:flex;flex-direction:column;min-height:96px;overflow:hidden}
@@ -330,9 +337,9 @@ canvas,svg{display:block}
 @keyframes logIn{from{opacity:0;transform:translateY(8px)}}
 
 /* ===== INSPECTOR ===== */
-#inspector{display:flex;flex-direction:column;gap:8px;transition:opacity .25s}
+#inspector{width:100%;display:flex;flex-direction:column;gap:6px;transition:opacity .25s}
 #inspector.empty{opacity:0}
-#inspCard{width:224px;margin:0 auto}
+#inspCard{width:264px;margin:0 auto}
 #inspKw{display:flex;flex-direction:column;gap:6px;background:rgba(14,16,10,.85);border:1px solid var(--line-soft);border-radius:8px;padding:10px 12px}
 #inspKw:empty{display:none}
 .ikw{font-size:10.5px;line-height:1.4;color:var(--dim)}
@@ -373,61 +380,54 @@ canvas,svg{display:block}
 .gem-mythic{background:linear-gradient(135deg,#ffb46a,#e25a2b 45%,#c24e7f 80%)}
 .c-stats.spell{justify-content:center}
 
-/* ===== BEAST CARD (matches "Beast card master" reference) ===== */
-.bcard{
-  position:relative;width:100%;aspect-ratio:473/695;
-  display:flex;flex-direction:column;
-  background:#17100b;
-  border-radius:9px;overflow:hidden;
-  box-shadow:
-    0 0 0 2px #050403,
-    inset 0 0 0 2px #b98a45,
-    inset 0 0 0 4px #6e4a1f,
-    inset 0 0 0 6px #8f5c2a,
-    inset 0 0 0 7px #2a1708,
-    0 14px 30px -10px rgba(0,0,0,.8);
-  padding:9px;
-  font-family:var(--body);
+/* Beast variation of the restrained ritual-card system. */
+.tcgcard.beastcard,.tcgcard.ritualcard{font-size:10px;aspect-ratio:63/98}
+.tcgcard.beastcard .cardframe,.tcgcard.ritualcard .cardframe{
+  padding:.42em .85em .85em;border:2px solid transparent;
+  background:
+    linear-gradient(174deg,#1d2117,#11150e 58%,#0b0e09) padding-box,
+    linear-gradient(145deg,#78906a 0%,#30482f 19%,#0c1a11 43%,#536c48 67%,#172b20 84%,#6e855d 100%) border-box;
+  box-shadow:0 0 0 1px #050805,inset 0 0 0 1px rgba(177,205,154,.16),0 0 14px rgba(49,86,57,.34),0 18px 40px -12px rgba(0,0,0,.72)
 }
-.bcard .b-name{
-  background:linear-gradient(#241209,#120a06);
-  border:1.5px solid #c99a52;border-radius:6px;
-  color:#f5ede0;font-weight:600;font-size:13.5px;line-height:1.05;
-  text-align:center;padding:5px 6px 6px;letter-spacing:.01em;
-  text-shadow:0 1px 2px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+.tcgcard.beastcard .cardframe{
+  background:
+    linear-gradient(174deg,#1d2117,#11150e 58%,#0b0e09) padding-box,
+    linear-gradient(145deg,#fff0a8 0%,#d5a735 18%,#76520e 42%,#f1d36c 68%,#9a7117 84%,#f8e28b 100%) border-box;
+  box-shadow:0 0 0 1px #080904,inset 0 0 0 1px rgba(255,239,168,.2),0 0 14px rgba(213,167,53,.28),0 18px 40px -12px rgba(0,0,0,.72)
 }
-.bcard .b-pills{display:flex;align-items:center;gap:6px;padding:5px 1px 5px;background:transparent}
-.bcard .b-pill{
-  background:linear-gradient(#211008,#0e0704);border:1.2px solid #c99a52;border-radius:999px;
-  color:#f0e6d6;font-weight:600;font-size:10.5px;padding:2px 11px 3px;white-space:nowrap;text-shadow:0 1px 2px #000;
-}
-.bcard .b-stars{flex:1;text-align:left;padding-left:6px;font-size:12px;letter-spacing:2.5px;color:#f4c94e;
-  text-shadow:0 0 4px rgba(244,201,78,.5),0 1px 2px #000}
-.bcard .b-stars span{color:rgba(90,70,45,.55);text-shadow:none}
-.bcard .b-art{
-  flex:1;min-height:0;border:1.5px solid #c99a52;border-radius:5px;
-  background-size:cover;background-position:center top;
-  box-shadow:inset 0 0 22px rgba(0,0,0,.55);
-}
-.bcard .b-bar{
-  margin-top:5px;background:linear-gradient(#26150a,#0d0704);
-  border:1px solid #8f5c2a;border-radius:3px;
-  color:#f5ede0;font-weight:700;font-size:10px;padding:1.5px 8px 2.5px;text-shadow:0 1px 2px #000;
-}
-.bcard .b-text{
-  background:linear-gradient(172deg,#e2bd97,#d3a878 70%,#c99e6e);
-  border-radius:3px;margin-top:3px;padding:4px 7px 5px;
-  color:#33200f;font-weight:600;font-size:8.6px;line-height:1.28;
-  box-shadow:inset 0 1px 3px rgba(60,30,5,.4);
-}
-.bcard .b-text.b-eff{flex:none}
-.bcard .b-atk{
-  float:right;margin:8px 0 2px 7px;
-  background:linear-gradient(#2b1a0c,#140b05);border:2px solid #c99a52;border-radius:8px;
-  color:#f2dfae;font-family:var(--body);font-weight:700;font-size:14.5px;
-  padding:4px 10px 5px;text-shadow:0 1px 2px #000;box-shadow:0 2px 6px rgba(0,0,0,.6);
-  shape-outside:margin-box;
-}
+.tcgcard.beastcard .c-top,.tcgcard.ritualcard .c-top{min-height:3.2em;padding:.15em .35em .45em}
+.tcgcard.beastcard .c-name,.tcgcard.ritualcard .c-name{font-size:1.48em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcgcard.beastcard .c-art,.tcgcard.ritualcard .c-art{aspect-ratio:1.35;background-position:center 22%;border-radius:.35em;border:1px solid rgba(91,122,78,.72)}
+.tcgcard.beastcard .c-art{border-color:rgba(230,196,93,.58)}
+.tcgcard.beastcard .c-art::after,.tcgcard.ritualcard .c-art::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(5,7,4,.12),transparent 24%,transparent 78%,rgba(5,7,4,.3));pointer-events:none}
+.beast-level{position:absolute;z-index:2;left:.65em;top:.55em;padding:.28em .5em .32em;border-radius:999px;
+  background:rgba(7,9,5,.78);border:1px solid rgba(240,218,140,.42);font-size:1.15em;line-height:1;
+  letter-spacing:.12em;color:#f4cf4b;text-shadow:0 0 5px rgba(244,207,75,.7),0 1px 2px #000}
+.beast-level span{display:none}
+.tcgcard.beastcard .c-text,.tcgcard.ritualcard .c-text{padding:.6em .3em .3em;gap:.5em;overflow:hidden;min-height:0}
+.beast-rule{min-height:0;display:flex;flex-direction:column}
+.beast-rule.summon{flex:0 0 31%}
+.beast-rule.effect{flex:1;padding-top:.48em;border-top:1px solid rgba(201,162,39,.24)}
+.beast-rule b{flex:none;display:block;margin-bottom:.3em;padding:.12em 0 .18em;font-family:var(--display);font-size:1.12em;line-height:1.15;color:#f7d98c;letter-spacing:.025em}
+.rule-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-right:.18em}
+.rule-scroll:focus-visible,.rule-scroll:hover{scrollbar-width:thin;scrollbar-color:#a77d22 rgba(5,7,4,.55);outline:none}
+.rule-scroll p{font-size:1.08em;line-height:1.38;color:#f3ead5;font-weight:500;text-shadow:0 1px 1px rgba(0,0,0,.7)}
+.rule-scroll::-webkit-scrollbar{width:0}
+.rule-scroll:hover::-webkit-scrollbar,.rule-scroll:focus-visible::-webkit-scrollbar{width:4px}
+.rule-scroll::-webkit-scrollbar-track{background:rgba(5,7,4,.55);border-radius:4px}
+.rule-scroll::-webkit-scrollbar-thumb{background:linear-gradient(#e1be5b,#886315);border-radius:4px}
+.tcgcard.beastcard .c-stats,.tcgcard.ritualcard .c-stats{padding:.45em .3em .05em}
+.tcgcard.beastcard .c-typechip,.tcgcard.ritualcard .c-typechip{font-size:.82em;letter-spacing:.18em;color:#b9cda9}
+.tcgcard.beastcard .c-stat{margin-left:auto;font-size:1.58em;color:var(--gold-bright)}
+.tcgcard.beastcard .c-stat b{font-size:.72em;color:#d8cdb0}
+.tcgcard.ritualcard .c-text{display:flex;flex-direction:column;padding-top:.75em}
+.ritual-rule{height:100%;display:flex;flex-direction:column;min-height:0}
+.ritual-rule.activate{height:auto;flex:0 0 31%}
+.ritual-rule.effect{height:auto;flex:1;padding-top:.48em;border-top:1px solid rgba(69,111,70,.42)}
+.ritual-rule b{flex:none;display:block;margin-bottom:.45em;font-family:var(--display);font-size:1.12em;color:#c4d7b3;letter-spacing:.025em}
+.ritual-rule .rule-scroll{flex:1}
+.ritual-footer{display:flex;width:100%;align-items:center;justify-content:space-between}
+.ritual-footer .c-eln{font-size:.82em;letter-spacing:.18em;text-transform:uppercase;color:#b9cda9;font-weight:700}
 
 /* ===== HINT + AETHER PILL ===== */
 #hintWrap{
@@ -435,9 +435,22 @@ canvas,svg{display:block}
   display:flex;align-items:center;gap:14px;
   background:rgba(10,12,7,.78);border:1px solid var(--line-soft);border-radius:999px;padding:7px 20px;
   white-space:nowrap;
+  opacity:0;visibility:hidden;transition:opacity .12s ease;
 }
+#hintWrap.show{opacity:1;visibility:visible}
 #hintText{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--dim)}
 #hintText:empty{display:none}
+#cardActionMenu{position:absolute;left:50%;bottom:270px;transform:translateX(-50%) translateY(8px);z-index:43;
+  min-width:300px;max-width:520px;padding:10px 12px;border:1px solid rgba(201,162,39,.58);border-radius:10px;
+  background:linear-gradient(175deg,rgba(25,29,20,.97),rgba(8,11,7,.98));box-shadow:0 14px 36px rgba(0,0,0,.72),inset 0 0 0 1px rgba(240,218,140,.08);
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s,transform .16s}
+#cardActionMenu.show{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.cam-title{font-family:var(--display);font-size:13px;color:#f3ead2;text-align:center;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cam-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.cam-actions button{min-width:92px;padding:8px 12px;border-radius:6px;border:1px solid rgba(201,162,39,.42);
+  background:linear-gradient(#343727,#15190f);color:#f1d88c;font-family:var(--body);font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.cam-actions button:hover:not(:disabled){border-color:#f0da8c;box-shadow:0 0 12px rgba(201,162,39,.34)}
+.cam-actions button:disabled{opacity:.35;cursor:not-allowed}
 
 /* ===== FX LAYERS ===== */
 #flyLayer{position:absolute;inset:0;pointer-events:none;z-index:44;perspective:1100px}
@@ -539,9 +552,12 @@ canvas,svg{display:block}
 @keyframes artHeal{30%{filter:drop-shadow(0 0 20px rgba(143,206,106,.8))}}
 .artpanel.hit-target{cursor:pointer;animation:artTgt 1s ease-in-out infinite}
 @keyframes artTgt{50%{filter:drop-shadow(0 0 18px rgba(224,86,60,.75))}}
-#rivalMagic{width:238px;height:78px;flex:none;margin-bottom:-13px;z-index:2}
-#rivalStats{width:238px;height:123px;flex:none}
-#youStats{width:220px;height:178px;flex:none;align-self:center}
+#rivalMagic{width:264px;height:78px;flex:none;margin-bottom:-5px;z-index:2}
+#rivalStats{width:264px;height:123px;flex:none;background-image:url(data:image/png;base64,__RIVAL_METERS_CLEAN__)}
+#youMagic{width:220px;height:66px;flex:none;align-self:center;z-index:2}
+#youStats{width:220px;height:104px;flex:none;align-self:center;background-image:url(data:image/png;base64,__RIVAL_METERS_CLEAN__)}
+#youHealthPanel{width:220px;height:52px;flex:none;align-self:center;z-index:2}
+#youDicePanel{width:220px;height:112px;flex:none;align-self:center;background-image:url(data:image/png;base64,__RIVAL_METERS_CLEAN__)}
 .art-cap{
   position:absolute;top:11%;left:50%;transform:translateX(-50%);
   font-size:8px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:rgba(210,220,235,.55);
@@ -551,7 +567,7 @@ canvas,svg{display:block}
 .artpanel .mtokens{position:absolute;inset:0;padding:0;margin:0;display:block;pointer-events:none}
 .artpanel .mtoken{
   position:absolute;top:46%;width:14%;aspect-ratio:1;height:auto;margin:0;
-  transform:translate(-50%,-50%) rotate(45deg);border-radius:14%;
+  transform:translate(-50%,-50%) rotate(45deg) scale(.66);border-radius:14%;
   background:rgba(8,12,18,.5);border:1px solid rgba(150,175,205,.28);
   box-shadow:inset 0 2px 5px rgba(0,0,0,.75);pointer-events:auto;
 }
@@ -565,7 +581,19 @@ canvas,svg{display:block}
   border-color:var(--tk,#f0da8c);box-shadow:0 0 14px var(--tk,#f0da8c),inset 0 0 0 1px rgba(255,255,255,.4);
   transform:translate(-50%,-50%) rotate(45deg) scale(.66);
 }
-.artpanel .mtoken.openzone{cursor:pointer;border-color:rgba(240,218,140,.75);animation:openpulse 1.7s ease-in-out infinite;transform:translate(-50%,-50%) rotate(45deg) scale(.72)}
+.artpanel .mtoken.openzone{cursor:pointer;border-color:rgba(240,218,140,.75);animation:openpulse 1.7s ease-in-out infinite;transform:translate(-50%,-50%) rotate(45deg) scale(.66)}
+/* Wider rival Active Zone: keep five sockets evenly sized and distributed. */
+#rivalMagic .art-cap{top:10%;font-size:7.5px;letter-spacing:.29em}
+#rivalMagic .mtoken{top:49%;width:12%}
+#rivalMagic .mtoken:nth-child(1){left:14%}
+#rivalMagic .mtoken:nth-child(2){left:32%}
+#rivalMagic .mtoken:nth-child(3){left:50%}
+#rivalMagic .mtoken:nth-child(4){left:68%}
+#rivalMagic .mtoken.locked{left:86%;font-size:10px}
+#youMagic .art-cap{top:9%;font-size:7px;letter-spacing:.27em}
+#youMagic .mtoken{top:54%;width:14%}
+#youMagic .mtoken:nth-child(1){left:14%}#youMagic .mtoken:nth-child(2){left:32%}#youMagic .mtoken:nth-child(3){left:50%}#youMagic .mtoken:nth-child(4){left:68%}
+#youMagic .mtoken.locked{left:86%;font-size:10px}
 /* meter channels carved into the stats slab */
 .artpanel .atrack{
   position:absolute;left:16.3%;width:21.5%;height:4.5%;
@@ -579,6 +607,43 @@ canvas,svg{display:block}
   font-variant-numeric:tabular-nums;transform:translateY(-50%);text-shadow:0 1px 2px #000;
 }
 .artpanel .anum.n1{top:35.6%}.artpanel .anum.n2{top:51.4%}.artpanel .anum.n3{top:68.1%}.artpanel .anum.n4{top:85.5%}
+/* Live layout over the clean user-supplied rival slab. */
+#rivalStats .atrack{left:14%;width:39%;height:7%;border:1px solid rgba(160,181,201,.16)}
+#rivalStats .atrack.t1{top:23.5%}#rivalStats .atrack.t2{top:40.5%}#rivalStats .atrack.t3{top:57.5%}#rivalStats .atrack.t4{top:74.5%}
+#rivalStats .anum{left:55%;font-size:9px}
+#rivalStats .anum.n1{top:27%}#rivalStats .anum.n2{top:44%}#rivalStats .anum.n3{top:61%}#rivalStats .anum.n4{top:78%}
+#rivalStats .dicegrid{left:74%;top:17%;width:auto;height:auto;display:grid;grid-template-columns:repeat(2,18px);grid-template-rows:repeat(4,18px);column-gap:6px;row-gap:4px}
+#rivalStats .die{position:static;width:18px;height:18px;aspect-ratio:auto;background:linear-gradient(145deg,rgba(49,57,65,.86),rgba(17,22,27,.94));
+  border:1px solid rgba(153,174,194,.34);border-radius:3px;box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 1px rgba(255,255,255,.05)}
+#rivalStats .die.empty{opacity:.42}
+#rivalStats .die svg{width:64%;height:64%}
+#rivalStats .metric-icon{position:absolute;left:7.4%;transform:translate(-50%,-50%);width:15px;text-align:center;
+  color:#b8c8d7;line-height:1;filter:drop-shadow(0 1px 1px #000);opacity:.9}
+#rivalStats .metric-icon svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+#rivalStats .mi-attack{top:27%}#rivalStats .mi-focus{top:44%}
+#rivalStats .mi-defence{top:61%}#rivalStats .mi-health{top:78%}
+#rivalStats .mi-attack{color:#b74646}#rivalStats .mi-focus{color:#62a9e8}#rivalStats .mi-defence{color:#69c17e}#rivalStats .mi-health{color:#eb5b57}
+#youStats .art-cap{display:none}
+#youStats .atrack{left:15%;width:61%;height:7%;border:1px solid rgba(160,181,201,.16)}
+#youStats .atrack.t1{top:29%}#youStats .atrack.t2{top:51%}#youStats .atrack.t3{top:73%}
+#youStats .anum{left:80%;font-size:9px}
+#youStats .anum.n1{top:32.5%}#youStats .anum.n2{top:54.5%}#youStats .anum.n3{top:76.5%}
+#youStats .metric-icon{position:absolute;left:7.5%;transform:translate(-50%,-50%);width:14px;line-height:1;filter:drop-shadow(0 1px 1px #000);opacity:.9}
+#youStats .metric-icon svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+#youStats .mi-attack{top:32.5%;color:#b74646}#youStats .mi-focus{top:54.5%;color:#62a9e8}#youStats .mi-defence{top:76.5%;color:#69c17e}
+#youHealthPanel .art-cap{display:none}
+#youDicePanel .art-cap{display:none}
+#youHealthPanel .health-icon{position:absolute;left:9%;top:50%;transform:translate(-50%,-50%);width:16px;color:#eb5b57;filter:drop-shadow(0 1px 1px #000)}
+#youHealthPanel .health-icon svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+#youHealthPanel .atrack{left:17%;top:44%;width:58%;height:14%;border:1px solid rgba(160,181,201,.18)}
+#youHealthPanel .anum{left:79%;top:51%;font-size:10px}
+#youDicePanel #diceYou{position:absolute;left:50%;top:16%;width:auto;height:auto;transform:translateX(-50%);
+  display:grid;grid-template-columns:repeat(4,34px);grid-template-rows:repeat(2,34px);column-gap:8px;row-gap:8px}
+#youDicePanel .die{width:34px;height:34px;aspect-ratio:auto;background:linear-gradient(145deg,rgba(59,67,75,.96),rgba(12,17,21,.99));
+  border:2px solid rgba(137,157,174,.48);border-radius:5px;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.92),inset 0 0 8px rgba(82,104,122,.16),0 1px 2px rgba(0,0,0,.75)}
+#youDicePanel .die.empty{opacity:.72}
+#youDicePanel .die svg{width:66%;height:66%}
 /* dice sockets (4×2 grid carved right of the meters) */
 .artpanel .dicegrid{
   position:absolute;left:59.2%;top:44.4%;width:34.1%;height:31.4%;
@@ -592,7 +657,7 @@ canvas,svg{display:block}
 .artpanel .die svg{width:58%;height:58%;filter:drop-shadow(0 0 4px currentColor)}
 .artpanel .die.empty{opacity:0}
 /* duel log in the rune-framed slab */
-#logPanel.artpanel{width:238px;height:187px;flex:none;min-height:0;display:block;overflow:visible}
+#logPanel.artpanel{width:264px;height:140px;flex:none;min-height:0;display:block;overflow:visible;margin-top:5px}
 #logPanel .logcap{
   position:absolute;top:13%;left:50%;transform:translateX(-50%);
   font-size:8.5px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:rgba(210,220,235,.6);
@@ -649,6 +714,15 @@ canvas,svg{display:block}
 .tpick:hover{border-color:var(--el-bright,var(--gold));background:rgba(201,162,39,.08);transform:translateX(2px)}
 .tpick .tpname{font-family:var(--display);font-weight:700;font-size:14px;min-width:130px}
 .tpick .tprule{font-size:11.5px;color:var(--dim);flex:1}
+#tokenTip{position:absolute;z-index:82;width:220px;display:none;pointer-events:none;padding:10px 12px 11px;
+  background:linear-gradient(165deg,rgba(24,30,19,.98),rgba(8,11,7,.98));border:1px solid rgba(201,162,39,.55);border-radius:7px;
+  box-shadow:0 14px 30px rgba(0,0,0,.72),inset 0 1px rgba(240,218,140,.1);color:var(--vellum)}
+#tokenTip.show{display:block;animation:tipIn .14s ease-out}
+@keyframes tipIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+#tokenTip .tt-name{font-family:var(--display);font-size:14px;font-weight:700;color:var(--gold-bright);line-height:1.15;margin-bottom:4px}
+#tokenTip .tt-kind{font-size:9px;letter-spacing:.08em;color:#f5dc89;font-weight:700;margin-bottom:4px}
+#tokenTip .tt-rule{font-size:10.5px;line-height:1.35;color:#e8dec5}
+#tokenTip .tt-rule .kw{color:var(--gold-bright);font-weight:700}
 
 @media (prefers-reduced-motion:reduce){
   #fog1,#fog2{animation:none}
@@ -676,6 +750,10 @@ canvas,svg{display:block}
         <div class="mtokens" id="mtokensRival"></div>
       </div>
       <div class="artpanel art-meters" id="rivalStats">
+        <span class="metric-icon mi-attack"><svg viewBox="0 0 16 16"><path d="M8 1.2 10 3 8.8 9.8H7.2L6 3 8 1.2ZM4.6 9.8h6.8M8 10v3.4M6.9 14.2h2.2"/></svg></span>
+        <span class="metric-icon mi-focus"><svg viewBox="0 0 16 16"><path d="M1.3 8s2.5-4.1 6.7-4.1S14.7 8 14.7 8s-2.5 4.1-6.7 4.1S1.3 8 1.3 8Z"/><circle cx="8" cy="8" r="2.25"/><path d="M8 1.3v1.2M8 13.5v1.2"/></svg></span>
+        <span class="metric-icon mi-defence"><svg viewBox="0 0 16 16"><path d="M8 1.4 13 3.3v4.1c0 3.2-1.9 5.6-5 7.1-3.1-1.5-5-3.9-5-7.1V3.3L8 1.4Z"/><path d="M8 3.5v8.7M5.2 5.4 8 3.8l2.8 1.6M5.4 9.4 8 12l2.6-2.6"/></svg></span>
+        <span class="metric-icon mi-health"><svg viewBox="0 0 16 16"><path d="M8 13.5 2.5 8.2C-.2 5.6 1.5 2.4 4.3 2.4c1.6 0 2.7.9 3.7 2.1 1-1.2 2.1-2.1 3.7-2.1 2.8 0 4.5 3.2 1.8 5.8L8 13.5Z"/></svg></span>
         <div class="atrack m-attack t1"><span class="fill" id="fill-r-attack"></span></div><b class="anum n1" id="num-r-attack">0/12</b>
         <div class="atrack m-focus t2"><span class="fill" id="fill-r-focus"></span></div><b class="anum n2" id="num-r-focus">0/50</b>
         <div class="atrack m-defence t3"><span class="fill" id="fill-r-defence"></span></div><b class="anum n3" id="num-r-defence">0/20</b>
@@ -699,13 +777,26 @@ canvas,svg{display:block}
       <button id="invBtn">Inventory</button>
       <button id="attackBtn">Declare an Attack</button>
       <button id="controlBtn" hidden>Take Control</button>
-      <div class="artpanel art-upper" id="youStats">
-        <span class="art-cap">Your Might</span>
+      <div class="artpanel art-rzone" id="youMagic">
+        <span class="art-cap">Your Active Zone</span>
         <div class="mtokens" id="mtokensYou"></div>
+      </div>
+      <div class="artpanel art-meters" id="youStats">
+        <span class="art-cap">Your Might</span>
+        <span class="metric-icon mi-attack"><svg viewBox="0 0 16 16"><path d="M8 1.2 10 3 8.8 9.8H7.2L6 3 8 1.2ZM4.6 9.8h6.8M8 10v3.4M6.9 14.2h2.2"/></svg></span>
+        <span class="metric-icon mi-focus"><svg viewBox="0 0 16 16"><path d="M1.3 8s2.5-4.1 6.7-4.1S14.7 8 14.7 8s-2.5 4.1-6.7 4.1S1.3 8 1.3 8Z"/><circle cx="8" cy="8" r="2.25"/><path d="M8 1.3v1.2M8 13.5v1.2"/></svg></span>
+        <span class="metric-icon mi-defence"><svg viewBox="0 0 16 16"><path d="M8 1.4 13 3.3v4.1c0 3.2-1.9 5.6-5 7.1-3.1-1.5-5-3.9-5-7.1V3.3L8 1.4Z"/><path d="M8 3.5v8.7M5.2 5.4 8 3.8l2.8 1.6M5.4 9.4 8 12l2.6-2.6"/></svg></span>
         <div class="atrack m-attack t1"><span class="fill" id="fill-y-attack"></span></div><b class="anum n1" id="num-y-attack">0/12</b>
         <div class="atrack m-focus t2"><span class="fill" id="fill-y-focus"></span></div><b class="anum n2" id="num-y-focus">0/50</b>
         <div class="atrack m-defence t3"><span class="fill" id="fill-y-defence"></span></div><b class="anum n3" id="num-y-defence">0/20</b>
-        <div class="atrack m-health t4" id="youHealth"><span class="fill" id="fill-y-health"></span></div><b class="anum n4" id="num-y-health">100/100</b>
+      </div>
+      <div class="artpanel art-rzone" id="youHealthPanel">
+        <span class="art-cap">Life</span>
+        <span class="health-icon"><svg viewBox="0 0 16 16"><path d="M8 13.5 2.5 8.2C-.2 5.6 1.5 2.4 4.3 2.4c1.6 0 2.7.9 3.7 2.1 1-1.2 2.1-2.1 3.7-2.1 2.8 0 4.5 3.2 1.8 5.8L8 13.5Z"/></svg></span>
+        <div class="atrack m-health" id="youHealth"><span class="fill" id="fill-y-health"></span></div><b class="anum" id="num-y-health">100/100</b>
+      </div>
+      <div class="artpanel art-meters" id="youDicePanel">
+        <span class="art-cap">Your Roll</span>
         <div class="dicegrid" id="diceYou"></div>
       </div>
       <div id="brandline">AETHERFALL &middot; THE CLASHFIELD</div>
@@ -714,6 +805,8 @@ canvas,svg{display:block}
     <div id="hintWrap">
       <span id="hintText"></span>
     </div>
+    <div id="cardActionMenu" role="dialog" aria-hidden="true"><div class="cam-title"></div><div class="cam-actions"></div></div>
+    <div id="tokenTip" role="tooltip" aria-hidden="true"></div>
     <div id="atkPicker">
       <span class="ap-label">Spend</span>
       <button id="atkDown" aria-label="Fewer">&minus;</button>
@@ -803,6 +896,7 @@ const SIGIL={
    Magic Tokens: summoned from inventory into Active Zones; passive/recurring effects. */
 const CARDS={
  /* --- Beasts --- */
+ maria:{id:'maria',art:'maria',sum:'Pay 3 Focus.',eff:'You may sacrifice this Beast from your Field, in exchange, Spirit Summon one Beast from your Hand which is one Level Higher. If this Effect is activated, at the end of your turn, gain +4 HP.',name:'Maria, The Angel of Darkness',el:'radiant',type:'beast',fac:'Divine',level:2,cost:3,atk:4,kw:[],effect:'',rules:'Sacrifice this Beast to Spirit Summon a Beast from your hand one Level higher. At the end of that turn, gain +4 HP.',lore:'Where her shadow falls, even ruin remembers the dawn.'},
  seedsinger:{id:'seedsinger',sum:'Costs 1 Focus to Normal Summon.',eff:'When summoned, gain +2 Focus.',name:'Seedsinger of the Vale',el:'verdant',type:'beast',fac:'Verdant',level:1,cost:1,atk:2,kw:[],effect:'gainFocus2',rules:'When summoned, gain +2 Focus.',lore:'Small songs, sung early, become harvests.'},
  hoarfang:{id:'hoarfang',sum:'Costs 2 Focus to Normal Summon.',eff:'When summoned, gain +3 Defence.',name:'Hoarfang Sentinel',el:'frost',type:'beast',fac:'Frost',level:2,cost:2,atk:3,kw:[],effect:'gainDef3',rules:'When summoned, gain +3 Defence.',lore:'Winter posts no guards it does not trust.'},
  gravewhisper:{id:'gravewhisper',sum:'Costs 2 Focus to Normal Summon.',eff:'When summoned, return one Beast from your banished zone to your hand.',name:'Gravewhisper Adept',el:'umbral',type:'beast',fac:'Dark',level:2,cost:2,atk:3,kw:[],effect:'recover',rules:'When summoned, return a Beast from your banished zone to your hand.',lore:'The dead are poor company but excellent counsel.'},
@@ -830,6 +924,8 @@ const CARDS={
  radiantSigil:{id:'radiantSigil',name:'Radiant Sigil',el:'radiant',type:'token',fac:'Divine',cost:2,kw:['Recurring'],effect:'standbyHeal',rules:'[Recurring] At your Standby, restore 2 HP.',lore:'Dawn asks nothing and gives anyway.'},
  umbralSigil:{id:'umbralSigil',name:'Umbral Sigil',el:'umbral',type:'token',fac:'Dark',cost:1,kw:['Recurring'],effect:'standbyGreed',rules:'[Recurring] At your Standby, gain +1 Attack and +1 Focus.',lore:'The dark always collects its due.'},
 };
+const IMPORTED_CARDS=__CARD_LIBRARY__;
+Object.assign(CARDS,IMPORTED_CARDS);
 const TOKEN_IDS=['emberSigil','frostSigil','verdantSigil','stormSigil','radiantSigil','umbralSigil'];
 
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -907,7 +1003,14 @@ function drawArtCanvas(card){
   return cv;
 }
 const artCache={};
-function artURL(id){if(!artCache[id])artCache[id]=drawArtCanvas(CARDS[id]).toDataURL();return artCache[id]}
+const AUTHORED_ART={maria:'data:image/png;base64,__MARIA_ART__'};
+function artURL(id){
+  const card=CARDS[id];
+  if(card&&card.art&&card.art.startsWith('data:'))return card.art;
+  if(card&&card.art&&AUTHORED_ART[card.art])return AUTHORED_ART[card.art];
+  if(!artCache[id])artCache[id]=drawArtCanvas(card).toDataURL();
+  return artCache[id];
+}
 
 /* portraits */
 function drawPortrait(canvas,elKey){
@@ -1254,7 +1357,7 @@ function subLabel(card){
 }
 function cfaceHTML(card,{atk=null}={}){
   const stats=isBeast(card)
-    ?`<div class="fstats"><span class="flvl">${levelStars(card.level)}</span><span><i>ATK</i>${atk??card.atk}</span></div>`
+    ?`<div class="fstats"><span class="flvl">${levelStars(card.level)}</span><span><i>ATK</i>${atk??card.atkLabel??card.atk}</span></div>`
     :`<div class="fstats"><span style="font-family:var(--body);font-size:9px;letter-spacing:.14em;color:var(--faint)">${TYPES[card.type].toUpperCase()}</span></div>`;
   return `<div class="cface el-${card.el}">
     <span class="fcost"><i>${card.cost}</i></span>
@@ -1267,15 +1370,21 @@ function cfaceHTML(card,{atk=null}={}){
 function beastStars(n){return '★'.repeat(n)+(n<5?`<span>${'★'.repeat(5-n)}</span>`:'')}
 function fullCardHTML(card){
   if(isBeast(card)){
-    return `<div class="bcard">
-      <div class="b-name">${card.name}</div>
-      <div class="b-pills"><span class="b-pill">Beast</span><span class="b-stars">${beastStars(card.level)}</span><span class="b-pill">${card.fac}</span></div>
-      <div class="b-art" style="background-image:url(${artURL(card.id)})"></div>
-      <div class="b-bar">Summon:</div>
-      <div class="b-text">${card.sum}</div>
-      <div class="b-bar">Effect:</div>
-      <div class="b-text b-eff"><span class="b-atk">ATK: ${card.atk}</span>${card.eff}</div>
-    </div>`;
+    return `<div class="tcgcard beastcard el-${card.el}"><div class="cardframe">
+      <header class="c-top"><h3 class="c-name">${card.name}</h3></header>
+      <div class="c-art" style="background-image:url(${artURL(card.id)})"><span class="beast-level">${beastStars(card.level)}</span></div>
+      <div class="c-text"><section class="beast-rule summon"><b>Summon</b><div class="rule-scroll" tabindex="0"><p>${card.sum}</p></div></section>
+      <section class="beast-rule effect"><b>Effect</b><div class="rule-scroll" tabindex="0"><p>${card.eff}</p></div></section></div>
+      <footer class="c-stats"><span class="c-typechip">${card.fac}</span><span class="c-stat"><b>ATK</b>${card.atkLabel??card.atk}</span></footer>
+    </div></div>`;
+  }
+  if(isRitual(card)){
+    return `<div class="tcgcard ritualcard el-${card.el}"><div class="cardframe">
+      <header class="c-top"><h3 class="c-name">${card.name}</h3></header>
+      <div class="c-art" style="background-image:url(${artURL(card.id)})"></div>
+      <div class="c-text">${card.activation?`<section class="ritual-rule activate"><b>Activate</b><div class="rule-scroll" tabindex="0"><p>${card.activation}</p></div></section>`:''}<section class="ritual-rule effect"><b>Effect</b><div class="rule-scroll" tabindex="0"><p>${fmtRules(card.rules)}</p></div></section></div>
+      <footer class="c-stats"><div class="ritual-footer"><span class="c-typechip">${card.mode==='recurring'?'Recurring Ritual':'Instant Ritual'}</span><span class="c-eln">${card.fac}</span></div></footer>
+    </div></div>`;
   }
   return `<div class="tcgcard el-${card.el}"><div class="cardframe">
     <header class="c-top"><span class="c-cost"><i>${card.cost}</i></span><h3 class="c-name">${card.name}</h3>
@@ -1286,12 +1395,26 @@ function fullCardHTML(card){
     <footer class="c-stats spell"><span class="c-typechip">${isRitual(card)?(card.mode==='recurring'?'RECURRING RITUAL':'INSTANT RITUAL'):'MAGIC TOKEN'}</span></footer></div></div>`;
 }
 function inspect(card){
+  if(isToken(card))return;
   $('inspector').classList.remove('empty');
   $('inspCard').innerHTML=fullCardHTML(card);
-  if(isBeast(card)){$('inspKw').innerHTML='';return}
+  if(isBeast(card)||isRitual(card)){$('inspKw').innerHTML='';return}
   const costLine=`<p class="ikw"><b>Focus Cost</b> — ${card.cost}${card.cond&&card.cond.tokens?` · needs ${card.cond.tokens} Magic Tokens`:''}</p>`;
   $('inspKw').innerHTML=costLine+(card.kw||[]).map(k=>`<p class="ikw"><b>${k}</b> — ${KW[k]}</p>`).join('');
 }
+function showTokenTip(card,anchor){
+  const tip=$('tokenTip'),r=localRect(anchor);
+  const recurring=(card.kw||[]).includes('Recurring');
+  const rule=card.rules.replace(/^\[(?:Recurring|Aura)\]\s*/,'');
+  tip.innerHTML=`<div class="tt-name">${card.name}</div><div class="tt-kind">${recurring?'Recurring Effect':'Effect'}</div><div class="tt-rule">${rule}</div>`;
+  tip.classList.add('show');tip.setAttribute('aria-hidden','false');
+  const w=220,h=tip.offsetHeight||92;
+  let x=r.x+r.w+10,y=r.cy-h/2;
+  if(x+w>1428)x=r.x-w-10;
+  x=Math.max(12,Math.min(1428-w,x));y=Math.max(12,Math.min(798-h,y));
+  tip.style.left=x+'px';tip.style.top=y+'px';
+}
+function hideTokenTip(){const tip=$('tokenTip');tip.classList.remove('show');tip.setAttribute('aria-hidden','true')}
 
 /* ============ GAME STATE (Duel of Conquest) ============ */
 const BEAST_ZONES=4,RITUAL_ZONES=2,TOKEN_ZONES=4;
@@ -1302,6 +1425,7 @@ function makeSide(isRival){
     hand:[],deck:[],grave:[],tokenInv:TOKEN_IDS.slice(),
     dice:[],
     beasts:Array(BEAST_ZONES).fill(null),rituals:Array(RITUAL_ZONES).fill(null),tokens:Array(TOKEN_ZONES).fill(null),
+    sacrificeCredit:{beasts:0,levels:0,tokens:0,rituals:0},
     summonedBeast:false,summonedToken:false,
     zoneEls:{beasts:[],rituals:[]},tokenEls:[],deckEl:null,graveEl:null,handEl:null};
 }
@@ -1309,32 +1433,54 @@ const you=makeSide(false),rival=makeSide(true);
 let turn=0,activeSide=null,phase='setup',busy=true,autoMode=false,gameOver=false;
 let targeting=null;   /* beast attack: {unit, zoneIdx} */
 let atkMode=false;    /* player direct-attack armed */
+let handSelection=null; /* {index,id}: selected card awaiting an action */
+let placementMode=null; /* {kind}: awaiting an empty Beast/Ritual zone */
+let effectNotice='';
+let effectNoticeTimer=0;
 
 /* Demo decks (beasts + rituals; Magic Tokens are summoned from a separate inventory). */
-const YOU_DECK=['seedsinger','hoarfang','cinderwing','burningcrown','kessa','rootweaving','astrolabe','lanternbearer','firstlight','vaelith','auren','thornmarch','pyraxis','gravewhisper','stillwater','burningcrown','cinderwing','hoarfang','veilstrider','seedsinger','kessa','rootweaving','firstlight','lanternbearer'];
-const RIVAL_DECK=['gravewhisper','cinderwing','veilstrider','hoarfang','kessa','burningcrown','nyxthara','vaelith','thornmarch','firstlight','auren','lanternbearer','astrolabe','stillwater','seedsinger','burningcrown','cinderwing','gravewhisper','hoarfang','veilstrider','kessa','rootweaving','firstlight','vaelith'];
+function factionDeck(faction){
+  const pool=Object.values(IMPORTED_CARDS).filter(card=>card.fac===faction||card.fac==='Neutral');
+  const beasts=pool.filter(isBeast);
+  const rituals=pool.filter(isRitual);
+  const deck=[];
+  for(let i=0;i<Math.max(beasts.length,rituals.length);i++){
+    if(beasts[i])deck.push(beasts[i].id);
+    if(rituals[i])deck.push(rituals[i].id);
+  }
+  return deck;
+}
+const LIBRARY_DECKS={Chaos:factionDeck('Chaos'),Divine:factionDeck('Divine'),Dark:factionDeck('Dark')};
+const YOU_DECK=LIBRARY_DECKS.Divine;
+const RIVAL_DECK=LIBRARY_DECKS.Chaos;
 
 /* ============ BOARD BUILD ============ */
 function buildBoard(){
   const board=$('board');
-  const zw=112,zh=146,sw=150,sh=96,bw=940;
+  const zw=112,zh=146,sw=150,sh=96,bw=914,fieldShift=-14;
   const mkZone=(x,y,w,h,cls)=>{const z=document.createElement('div');z.className='zone '+(cls||'');
     z.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;board.appendChild(z);return z};
-  const supX=s=> (bw-(RITUAL_ZONES*sw+(RITUAL_ZONES-1)*26))/2 + s*(sw+26);
-  const creX=s=> (bw-(BEAST_ZONES*zw+(BEAST_ZONES-1)*20))/2 + s*(zw+20);
+  const supX=s=> fieldShift+(bw-(RITUAL_ZONES*sw+(RITUAL_ZONES-1)*26))/2 + s*(sw+26);
+  const creX=s=> fieldShift+(bw-(BEAST_ZONES*zw+(BEAST_ZONES-1)*20))/2 + s*(zw+20);
   const reserveX=()=> creX(BEAST_ZONES-1)+zw+14;
   /* rival (top): reserve beast zone at far right, 4 beast, 2 ritual */
   for(let i=0;i<BEAST_ZONES;i++)rival.zoneEls.beasts[i]=mkZone(creX(i),150,zw,zh);
   for(let i=0;i<RITUAL_ZONES;i++)rival.zoneEls.rituals[i]=mkZone(supX(i),36,sw,sh);
   const rRes=mkZone(reserveX(),150,zw*0.82,zh,'locked');rRes.innerHTML='<span class="lockglyph">&#128274;</span><span class="zlabel">Reserve</span>';
   /* you (bottom) */
-  for(let i=0;i<BEAST_ZONES;i++)you.zoneEls.beasts[i]=mkZone(creX(i),318,zw,zh);
-  for(let i=0;i<RITUAL_ZONES;i++)you.zoneEls.rituals[i]=mkZone(supX(i),476,sw,sh);
+  for(let i=0;i<BEAST_ZONES;i++){
+    you.zoneEls.beasts[i]=mkZone(creX(i),318,zw,zh);
+    you.zoneEls.beasts[i].addEventListener('click',()=>onOwnZoneClick('beast',i));
+  }
+  for(let i=0;i<RITUAL_ZONES;i++){
+    you.zoneEls.rituals[i]=mkZone(supX(i),476,sw,sh);
+    you.zoneEls.rituals[i].addEventListener('click',()=>onOwnZoneClick('ritual',i));
+  }
   const yRes=mkZone(reserveX(),318,zw*0.82,zh,'locked');yRes.innerHTML='<span class="lockglyph">&#128274;</span><span class="zlabel">Reserve</span>';
   function mkStack(x,y){const s=document.createElement('div');s.className='stack';
     s.style.cssText=`left:${x}px;top:${y}px;width:82px;height:110px`;board.appendChild(s);return s;}
   rival.deckEl=mkStack(14,58);rival.graveEl=mkZone(846,58,82,110,'rift-zone');
-  you.deckEl=mkStack(846,458);you.graveEl=mkZone(14,458,82,110,'rift-zone');
+  you.deckEl=mkStack(846,458);you.graveEl=mkZone(22,458,82,110,'rift-zone');
   rival.graveEl.innerHTML='<span class="zlabel">Banished</span>';
   you.graveEl.innerHTML='<span class="zlabel">Banished</span>';
   you.handEl=$('handYou');rival.handEl=$('handRival');
@@ -1382,6 +1528,7 @@ function renderHands(){
     d.style.setProperty('--dip',(Math.abs(i-mid)*7)+'px');
     d.innerHTML=cfaceHTML(card);
     if(canPlay(you,id))d.classList.add('playable');
+    if(handSelection&&handSelection.id===id&&handSelection.index===i)d.classList.add('selected');
     d.addEventListener('mouseenter',()=>inspect(card));
     d.addEventListener('click',()=>onHandClick(i));
     h.appendChild(d);
@@ -1429,6 +1576,7 @@ function renderField(side){
     d.style.backgroundImage=`url(${artURL(r.card.id)})`;
     d.innerHTML=`<div class="mname">${r.card.name}</div>`;
     d.addEventListener('mouseenter',()=>inspect(r.card));
+    if(side===you)d.addEventListener('click',e=>{e.stopPropagation();onOwnRitualClick(r,i)});
     z.appendChild(d);
   });
   renderTokens(side);
@@ -1437,19 +1585,20 @@ function renderTokens(side){
   side.tokenEls.forEach((el,i)=>{
     const t=side.tokens[i];
     el.className='mtoken'+(t?' lit':'')+(side===you&&!t&&canSummonToken(you)?' openzone':'');
-    if(t){el.style.setProperty('--tk',EL_HEX[t.card.el]);el.title=t.card.name;
-      el.onmouseenter=()=>inspect(t.card);}
-    else{el.style.removeProperty('--tk');el.title=side===you?'Summon a Magic Token':'';el.onmouseenter=null;}
+    if(t){el.style.setProperty('--tk',EL_HEX[t.card.el]);el.title='';
+      el.onmouseenter=()=>showTokenTip(t.card,el);el.onmouseleave=hideTokenTip;el.onfocus=()=>showTokenTip(t.card,el);el.onblur=hideTokenTip;}
+    else{el.style.removeProperty('--tk');el.title=side===you?'Summon a Magic Token':'';
+      el.onmouseenter=null;el.onmouseleave=null;el.onfocus=null;el.onblur=null;}
   });
 }
 /* dice: 8 six-sided dice, faces Attack / Defence / Focus (2 each) */
 const FACES=['attack','defence','focus'];
 const FACE_ICON={
-  attack:'<path d="M13.5 2.5L6 10M13.5 2.5l-2.6.4.4-2.6zM5 11l-2.5 2.5M4 9.5L6.5 12" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/>',
-  defence:'<path d="M8 1.6l5.3 1.9v3.9c0 3.3-2.2 5.6-5.3 6.8-3.1-1.2-5.3-3.5-5.3-6.8V3.5z" fill="currentColor"/>',
-  focus:'<ellipse cx="8" cy="8" rx="6" ry="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="1.9" fill="currentColor"/>',
+  attack:'<g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.2 10 3 8.8 9.8H7.2L6 3 8 1.2ZM4.6 9.8h6.8M8 10v3.4M6.9 14.2h2.2"/></g>',
+  defence:'<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.4 13 3.3v4.1c0 3.2-1.9 5.6-5 7.1-3.1-1.5-5-3.9-5-7.1V3.3L8 1.4Z" stroke-width="1.45"/><path d="M8 3.5v8.7M5.2 5.4 8 3.8l2.8 1.6M5.4 9.4 8 12l2.6-2.6" stroke-width="1.05"/></g>',
+  focus:'<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M1.3 8s2.5-4.1 6.7-4.1S14.7 8 14.7 8s-2.5 4.1-6.7 4.1S1.3 8 1.3 8Z" stroke-width="1.25"/><circle cx="8" cy="8" r="2.25" stroke-width="1.35"/><path d="M8 1.3v1.2M8 13.5v1.2M2.5 3.1l.9.9M12.6 12l.9.9M13.5 3.1l-.9.9M3.4 12l-.9.9" stroke-width="1"/></g>',
 };
-const FACE_HEX={attack:'#e0563c',defence:'#8f6fde',focus:'#e2a13b'};
+const FACE_HEX={attack:'#962f2f',defence:'#4da968',focus:'#3f8ed8'};
 function dieFaceSVG(face){if(!face)return'';return `<svg viewBox="0 0 16 16" style="color:${FACE_HEX[face]}" aria-hidden="true">${FACE_ICON[face]}</svg>`}
 function renderDiceGrid(side){
   const grid=side===you?$('diceYou'):$('diceRival');grid.innerHTML='';
@@ -1502,6 +1651,23 @@ function renderPanels(){
   $('rivalStats').classList.toggle('active',activeSide===rival);
   $('youStats').classList.toggle('active',activeSide===you);
 }
+function showEffectNotice(text,ms=850){
+  effectNotice=text;
+  clearTimeout(effectNoticeTimer);
+  renderRites();
+  effectNoticeTimer=setTimeout(()=>{effectNotice='';renderRites()},Math.min(ms,1100));
+}
+function showCardActionMenu(title,actions){
+  const menu=$('cardActionMenu'),wrap=menu.querySelector('.cam-actions');
+  menu.querySelector('.cam-title').textContent=title;
+  wrap.innerHTML='';
+  actions.forEach(action=>{
+    const button=document.createElement('button');button.textContent=action.label;button.disabled=!!action.disabled;
+    button.addEventListener('click',e=>{e.stopPropagation();if(!button.disabled)action.run()});wrap.appendChild(button);
+  });
+  menu.classList.add('show');menu.setAttribute('aria-hidden','false');
+}
+function hideCardActionMenu(){const menu=$('cardActionMenu');menu.classList.remove('show');menu.setAttribute('aria-hidden','true')}
 function renderRites(){
   document.querySelectorAll('.rite').forEach(r=>r.classList.toggle('on',r.dataset.rite===phase&&!!activeSide&&!gameOver));
   const yourTurn=activeSide===you;
@@ -1517,15 +1683,14 @@ function renderRites(){
   ab.textContent=atkMode?'Cancel Attack':'Declare an Attack';
   $('controlBtn').hidden=!autoMode||gameOver;
   const hint=$('hintText');
-  if(gameOver)hint.textContent='';
-  else if(activeSide!==you&&activeSide)hint.textContent='The opponent is taking their turn…';
-  else if(autoMode)hint.textContent='Auto duel — take control to play yourself';
-  else if(atkMode)hint.textContent=(rival.beasts.some(x=>x)?'Spend Attack on an enemy Beast':'Spend Attack on the opponent')+' — Esc to cancel';
-  else if(targeting)hint.textContent=rival.beasts.some(x=>x)?'Choose an enemy Beast to strike — Esc to cancel':'Attack the opponent directly!';
-  else if(phase==='action'&&yourTurn)hint.textContent='Action — summon, activate, or attack';
-  else hint.textContent='';
+  hint.textContent=gameOver?'':effectNotice;
+  $('hintWrap').classList.toggle('show',!!hint.textContent);
 }
-function renderAll(){renderHands();renderField(you);renderField(rival);renderPanels();renderRites();renderStacks();updateReadyMarks()}
+function renderAll(){renderHands();renderField(you);renderField(rival);renderPanels();renderRites();renderStacks();updateReadyMarks();updatePlacementMarks()}
+function updatePlacementMarks(){
+  you.zoneEls.beasts.forEach((zone,i)=>zone.classList.toggle('landable',!!placementMode&&placementMode.kind==='beast'&&!you.beasts[i]));
+  you.zoneEls.rituals.forEach((zone,i)=>zone.classList.toggle('landable',!!placementMode&&placementMode.kind==='ritual'&&!you.rituals[i]));
+}
 function updateReadyMarks(){
   const foeHasBeasts=rival.beasts.some(x=>x);
   you.beasts.forEach((u,i)=>{
@@ -1541,10 +1706,34 @@ function updateReadyMarks(){
 
 /* ============ RULES HELPERS ============ */
 const countTokens=side=>side.tokens.filter(Boolean).length;
+function canPaySacrificeRequirement(side,requirement){
+  if(!requirement)return true;
+  const credit=side.sacrificeCredit;
+  return credit.beasts>=(requirement.beasts||0)&&credit.levels>=(requirement.levelTotal||0)
+    &&credit.tokens>=(requirement.tokens||0)&&credit.rituals>=(requirement.rituals||0);
+}
+function consumeSacrificeRequirement(side,requirement){
+  if(!requirement)return;
+  const credit=side.sacrificeCredit;
+  credit.beasts=Math.max(0,credit.beasts-(requirement.beasts||0));
+  credit.levels=Math.max(0,credit.levels-(requirement.levelTotal||0));
+  credit.tokens=Math.max(0,credit.tokens-(requirement.tokens||0));
+  credit.rituals=Math.max(0,credit.rituals-(requirement.rituals||0));
+}
+function sacrificeRequirementText(requirement){
+  if(!requirement)return'';
+  const parts=[];
+  if(requirement.beasts)parts.push(`${requirement.beasts} Beast${requirement.beasts===1?'':'s'}`);
+  if(requirement.levelTotal)parts.push(`Beast Levels ${requirement.levelTotal}`);
+  if(requirement.tokens)parts.push(`${requirement.tokens} Token${requirement.tokens===1?'':'s'}`);
+  if(requirement.rituals)parts.push(`${requirement.rituals} Ritual${requirement.rituals===1?'':'s'}`);
+  return parts.join(' · ');
+}
 function canPlay(side,id){
   if(gameOver||busy||activeSide!==side||phase!=='action')return false;
   const c=CARDS[id];
   if(c.cost>side.focus)return false;
+  if(!canPaySacrificeRequirement(side,c.sacrificeRequirement))return false;
   if(isBeast(c)){
     if(side.summonedBeast)return false;
     if(freeBeastIdx(side)<0)return false;
@@ -1624,7 +1813,7 @@ async function animSummon(side,id,zoneIdx,fromRect){
     ?`<div class="flipbox"><div class="fback cardback"></div><div>${cfaceHTML(card)}</div></div>`
     :cfaceHTML(card);
   const d=await flyClone(html,fromRect,to,{ms:640,flip:side.isRival,arc:60});
-  const unit={uid:uidSeq++,card,buff:0,frozenTurns:0,summonedTurn:side.turnCount,attacksLeft:card.kw.includes('Twice')?2:1,side};
+  const unit={uid:uidSeq++,card,buff:0,frozenTurns:0,summonedTurn:side.turnCount,attacksLeft:card.kw.includes('Twice')?2:1,abilityUsedTurn:-1,side};
   side.beasts[zoneIdx]=unit;
   renderField(side);
   d.remove();
@@ -1678,6 +1867,94 @@ async function onSummonEffect(side,unit,zone){
       await destroyUnit(foe,t.i,'scorched by Pyraxis');
     }
   }
+  if(c.autoEffects&&c.autoEffects.length)await applySimpleEffects(side,c,c.autoEffects,unit,{automatic:true});
+}
+function simpleEffectTokenCost(effects){return Math.max(0,...effects.map(effect=>effect.tokenCost||0))}
+function canPaySimpleEffects(side,effects){return countTokens(side)>=simpleEffectTokenCost(effects)}
+async function applySimpleEffects(side,card,effects,unit=null,{automatic=false}={}){
+  if(!effects||!effects.length)return false;
+  const foe=foeOf(side),messages=[];
+  const tokenCost=simpleEffectTokenCost(effects);
+  if(tokenCost>countTokens(side))return false;
+  if(tokenCost){
+    let remaining=tokenCost;
+    for(let i=0;i<side.tokens.length&&remaining;i++)if(side.tokens[i]){side.tokens[i]=null;remaining--}
+    renderTokens(side);messages.push(`sacrificed ${tokenCost} Magic Token${tokenCost===1?'':'s'}`);
+  }
+  for(const effect of effects){
+    const amount=effect.amount||0;
+    if(effect.type==='gainFocus'){
+      side.focus=Math.min(FOCUS_CAP,side.focus+amount);statPop(side,`+${amount} Focus`);messages.push(`+${amount} Focus`);
+    }else if(effect.type==='gainDefence'){
+      side.defence=Math.min(DEF_CAP,side.defence+amount);statPop(side,`+${amount} DEF`,'def');messages.push(`+${amount} Defence`);
+    }else if(effect.type==='gainAttack'){
+      side.attack=Math.min(ATTACK_CAP,side.attack+amount);statPop(side,`+${amount} ATK`);messages.push(`+${amount} Attack`);
+    }else if(effect.type==='heal'){
+      await healHP(side,amount);messages.push(`restored ${amount} HP`);
+    }else if(effect.type==='buffSelf'&&unit){
+      unit.buff=(unit.buff||0)+amount;renderField(side);messages.push(`gained +${amount} ATK`);
+    }else if(effect.type==='damageOpponent'){
+      await applyDamage(foe,amount,card.name);messages.push(`dealt ${amount} damage`);
+    }else if(effect.type==='draw'){
+      for(let draw=0;draw<amount&&!gameOver;draw++)await animDraw(side,side===you);
+      messages.push(`drew ${amount} card${amount===1?'':'s'}`);
+    }else if(effect.type==='summonToken'){
+      let summoned=0;
+      for(let token=0;token<amount;token++){
+        const tokenId=side.tokenInv[0];if(!tokenId||freeTokenIdx(side)<0)break;
+        await animSummonToken(side,tokenId);summoned++;
+      }
+      if(summoned)messages.push(`summoned ${summoned} Magic Token${summoned===1?'':'s'}`);
+    }else if(effect.type==='destroyEnemyToken'){
+      const idx=foe.tokens.findIndex(Boolean);
+      if(idx>=0){foe.tokens[idx]=null;renderTokens(foe);messages.push(`destroyed an enemy Magic Token`)}
+    }else if(effect.type==='setEnemyDefence'){
+      foe.defence=0;renderPanels();messages.push(`reduced enemy Defence to 0`);
+    }
+  }
+  renderPanels();
+  if(messages.length){
+    const notice=`${card.name} — ${messages.join(' · ')}`;
+    showEffectNotice(notice,automatic?2300:1900);log(`<b>${card.name}</b> — ${messages.join('; ')}.`,card.el);
+  }
+  return messages.length>0;
+}
+async function activateBeastEffect(unit,zoneIdx){
+  if(busy||unit.abilityUsedTurn===you.turnCount)return;
+  const effects=unit.card.activatedEffects||[];
+  if(!effects.length){hideCardActionMenu();showEffectNotice(`${unit.card.name} has no supported manual effect`);return}
+  if(!canPaySimpleEffects(you,effects)){showEffectNotice('Not enough Magic Tokens for this effect');return}
+  busy=true;hideCardActionMenu();unit.abilityUsedTurn=you.turnCount;renderRites();
+  const resolved=await applySimpleEffects(you,unit.card,effects,unit);
+  if(effects.some(effect=>effect.sacrificeSelf)&&you.beasts[zoneIdx]===unit){
+    await destroyUnit(you,zoneIdx,'sacrificed to activate its effect');
+  }
+  if(!resolved)showEffectNotice(`${unit.card.name} has no currently resolvable simple effect`);
+  busy=false;renderAll();
+}
+async function sacrificeBeastForCredit(unit,zoneIdx){
+  if(busy||you.beasts[zoneIdx]!==unit)return;
+  busy=true;hideCardActionMenu();
+  you.sacrificeCredit.beasts++;you.sacrificeCredit.levels+=unit.card.level||0;
+  await destroyUnit(you,zoneIdx,'offered as a sacrifice');
+  showEffectNotice(`Sacrifice readied — 1 Beast · ${unit.card.level||0} Levels`);
+  busy=false;renderAll();
+}
+async function activateRitualEffect(ritual,zoneIdx){
+  if(busy||ritual.abilityUsedTurn===you.turnCount)return;
+  const effects=ritual.card.resolveEffects||[];
+  if(!effects.length){hideCardActionMenu();showEffectNotice(`${ritual.card.name} requires advanced or automatic resolution`);return}
+  if(!canPaySimpleEffects(you,effects)){showEffectNotice('Not enough Magic Tokens for this effect');return}
+  busy=true;hideCardActionMenu();ritual.abilityUsedTurn=you.turnCount;renderRites();
+  await applySimpleEffects(you,ritual.card,effects);
+  busy=false;renderAll();
+}
+async function sacrificeRitualForCredit(ritual,zoneIdx){
+  if(busy||you.rituals[zoneIdx]!==ritual)return;
+  busy=true;hideCardActionMenu();you.sacrificeCredit.rituals++;
+  you.rituals[zoneIdx]=null;you.grave.push(ritual.card.id);renderField(you);renderStacks();
+  showEffectNotice(`Sacrifice readied — 1 Ritual`);log(`<b>${ritual.card.name}</b> is offered as a sacrifice.`,ritual.card.el);
+  await sleep(180);busy=false;renderAll();
 }
 async function healHP(side,amount){
   side.hp=Math.min(HP_MAX,side.hp+amount);
@@ -1755,15 +2032,15 @@ async function destroyUnit(side,zoneIdx,why,banished){
   }
 }
 const flipHtml=card=>`<div class="flipbox"><div class="fback cardback"></div><div>${cfaceHTML(card)}</div></div>`;
-async function animCast(side,id,fromRect){
+async function animCast(side,id,fromRect,preferredZoneIdx=null){
   const card=CARDS[id];const foe=foeOf(side);
   if(!fromRect)fromRect=localRect(side.handEl);
   /* recurring ritual → placed in a Ritual Zone, applies continuously */
   if(card.mode==='recurring'){
-    const idx=freeRitualIdx(side);
+    const idx=preferredZoneIdx!=null&&side.rituals[preferredZoneIdx]==null?preferredZoneIdx:freeRitualIdx(side);
     const to=localRect(side.zoneEls.rituals[idx]);
     const d=await flyClone(side.isRival?flipHtml(card):cfaceHTML(card),fromRect,to,{ms:560,flip:side.isRival,arc:40});
-    side.rituals[idx]={card};
+    side.rituals[idx]={card,abilityUsedTurn:-1};
     renderField(side);d.remove();
     const r=localRect(side.zoneEls.rituals[idx]),elc=EL_BRIGHT[card.el];
     ringBurst(r.cx,r.cy,150,elc);wispSwirl(r.cx,r.cy,{color:elc,n:6});runesRise(r.cx,r.cy,{color:elc,n:3});
@@ -1823,6 +2100,10 @@ async function animCast(side,id,fromRect){
       await sleep(420);
       await destroyUnit(foe,t.i,'judged by the First Light',true);
     }
+  }
+  if(card.libraryImported){
+    const resolved=await applySimpleEffects(side,card,card.resolveEffects||[]);
+    if(!resolved)showEffectNotice(`${card.name} requires a target, choice, or advanced rule resolution`,2300);
   }
   d.remove();stage.remove();
   side.grave.push(id);renderStacks();
@@ -1921,8 +2202,10 @@ async function animPlayerAttack(attSide,amount,defIdx){
 /* ============ TURN FLOW (Roll → Draw → Standby → Action → End) ============ */
 async function startTurn(side){
   if(gameOver)return;
+  cancelCardSelection(false);hideCardActionMenu();
   turn++;side.turnCount++;activeSide=side;busy=true;
   side.summonedBeast=false;side.summonedToken=false;
+  side.sacrificeCredit={beasts:0,levels:0,tokens:0,rituals:0};
   side.beasts.forEach(u=>{if(u){if(u.frozenTurns>0)u.frozenTurns--;u.attacksLeft=u.card.kw.includes('Twice')?2:1}});
   phase='setup';renderAll();
   await banner(side===you?'YOUR TURN':"OPPONENT'S TURN",`Turn ${turn} · Setup`);
@@ -1950,6 +2233,11 @@ async function standbyPhase(side){
     else if(e==='standbyHeal'){await healHP(side,2);acted=true}
     else if(e==='standbyGreed'){side.attack=Math.min(ATTACK_CAP,side.attack+1);side.focus=Math.min(FOCUS_CAP,side.focus+1);statPop(side,'+1 ATK · +1 Focus');acted=true}
   }
+  for(const unit of side.beasts){
+    if(unit?.card.standbyEffects?.length){
+      acted=(await applySimpleEffects(side,unit.card,unit.card.standbyEffects,unit,{automatic:true}))||acted;
+    }
+  }
   for(const r of side.rituals){if(r&&r.card.effect==='freeze'){
     const t=foe.beasts.map((u,i)=>u?{u,i}:null).filter(Boolean).filter(x=>x.u.frozenTurns<=0).sort((a,b)=>beastAtk(b.u)-beastAtk(a.u))[0];
     if(t){t.u.frozenTurns=1;const tr=localRect(foe.zoneEls.beasts[t.i]);frostBloom(tr.cx,tr.cy);log(`<b>Stillwater Seal</b> freezes <b>${t.u.card.name}</b>.`,'frost');renderField(foe);acted=true}
@@ -1958,31 +2246,91 @@ async function standbyPhase(side){
 }
 async function endPlayerTurn(){
   if(busy||activeSide!==you||gameOver||autoMode||turn===0||phase!=='action')return;
-  cancelTargeting();disarmAttack();
+  cancelCardSelection(false);cancelTargeting();disarmAttack();
   busy=true;renderAll();
   await sleep(300);
   await startTurn(rival);
 }
 /* ---- player interaction ---- */
-async function onHandClick(i){
-  if(busy||activeSide!==you||phase!=='action'||autoMode)return;
-  const id=you.hand[i];if(!canPlay(you,id))return;
-  cancelTargeting();disarmAttack();
-  busy=true;renderRites();
+function cancelCardSelection(rerender=true){
+  handSelection=null;placementMode=null;hideCardActionMenu();updatePlacementMarks();renderRites();
+  document.querySelectorAll('.handcard.selected').forEach(card=>card.classList.remove('selected'));
+  if(rerender)renderHands();
+}
+function beginHandPlacement(kind){
+  if(!handSelection)return;
+  const hasSpace=kind==='beast'?freeBeastIdx(you)>=0:freeRitualIdx(you)>=0;
+  if(!hasSpace){showEffectNotice(`No empty ${kind} zone is available`);return}
+  placementMode={kind};hideCardActionMenu();updatePlacementMarks();renderRites();
+}
+async function playSelectedHand(zoneIdx=null){
+  if(!handSelection||busy)return;
+  let i=handSelection.index,id=handSelection.id;
+  if(you.hand[i]!==id)i=you.hand.indexOf(id);
+  if(i<0||!canPlay(you,id)){cancelCardSelection();return}
   const card=CARDS[id];
-  you.focus-=card.cost;if(isBeast(card))you.summonedBeast=true;renderPanels();
+  if(isBeast(card)&&(zoneIdx==null||you.beasts[zoneIdx]))return;
+  if(isRitual(card)&&card.mode==='recurring'&&(zoneIdx==null||you.rituals[zoneIdx]))return;
   const el=you.handEl.children[i],fromRect=localRect(el);
+  busy=true;hideCardActionMenu();handSelection=null;placementMode=null;updatePlacementMarks();renderRites();
+  consumeSacrificeRequirement(you,card.sacrificeRequirement);
+  you.focus-=card.cost;if(isBeast(card))you.summonedBeast=true;renderPanels();
   you.hand.splice(i,1);el.style.visibility='hidden';
-  if(isBeast(card))await animSummon(you,id,freeBeastIdx(you),fromRect);
-  else await animCast(you,id,fromRect);
+  if(isBeast(card))await animSummon(you,id,zoneIdx,fromRect);
+  else await animCast(you,id,fromRect,zoneIdx);
   busy=false;renderAll();
 }
-function onOwnBeastClick(u,i){
-  if(busy||activeSide!==you||phase!=='action'||autoMode||gameOver||atkMode)return;
+function onOwnZoneClick(kind,i){
+  if(!placementMode||placementMode.kind!==kind||busy)return;
+  if((kind==='beast'&&you.beasts[i])||(kind==='ritual'&&you.rituals[i]))return;
+  playSelectedHand(i);
+}
+function onHandClick(i){
+  if(busy||activeSide!==you||phase!=='action'||autoMode)return;
+  const id=you.hand[i],card=CARDS[id];
+  inspect(card);
+  if(handSelection&&handSelection.index===i&&handSelection.id===id){cancelCardSelection();return}
+  cancelTargeting();disarmAttack();cancelCardSelection(false);
+  handSelection={index:i,id};renderHands();renderRites();
+  const playable=canPlay(you,id);
+  const playLabel=isBeast(card)?'Summon':(card.mode==='recurring'?'Set Ritual':'Activate');
+  const run=()=>isBeast(card)?beginHandPlacement('beast'):(card.mode==='recurring'?beginHandPlacement('ritual'):playSelectedHand());
+  showCardActionMenu(card.name,[
+    {label:playLabel,disabled:!playable,run},
+    {label:'Cancel',run:()=>cancelCardSelection()},
+  ]);
+  if(!playable){
+    const missingSacrifice=!canPaySacrificeRequirement(you,card.sacrificeRequirement);
+    showEffectNotice(missingSacrifice?`Sacrifice required: ${sacrificeRequirementText(card.sacrificeRequirement)}`:(card.cost>you.focus?'Not enough Focus':'This card cannot be played now'));
+  }
+}
+function beginBeastAttack(u,i){
+  hideCardActionMenu();
   if(!canAttack(u)){log(`<b>${u.card.name}</b> cannot attack this turn.`);return}
   if(targeting&&targeting.unit===u){cancelTargeting();return}
   targeting={unit:u,zoneIdx:i};
   renderRites();updateReadyMarks();
+}
+function onOwnBeastClick(u,i){
+  if(busy||activeSide!==you||phase!=='action'||autoMode||gameOver||atkMode)return;
+  if(placementMode){showEffectNotice('Choose an empty highlighted zone');return}
+  cancelCardSelection(false);inspect(u.card);
+  showCardActionMenu(u.card.name,[
+    {label:'Attack',disabled:!canAttack(u),run:()=>beginBeastAttack(u,i)},
+    {label:'Activate',disabled:u.abilityUsedTurn===you.turnCount,run:()=>activateBeastEffect(u,i)},
+    {label:'Sacrifice',run:()=>sacrificeBeastForCredit(u,i)},
+    {label:'Cancel',run:hideCardActionMenu},
+  ]);
+}
+function onOwnRitualClick(r,i){
+  if(busy||activeSide!==you||phase!=='action'||autoMode||gameOver)return;
+  if(placementMode){showEffectNotice('Choose an empty highlighted zone');return}
+  cancelCardSelection(false);inspect(r.card);
+  showCardActionMenu(r.card.name,[
+    {label:'Activate',disabled:r.abilityUsedTurn===you.turnCount,run:()=>activateRitualEffect(r,i)},
+    {label:'Sacrifice',run:()=>sacrificeRitualForCredit(r,i)},
+    {label:'Cancel',run:hideCardActionMenu},
+  ]);
 }
 function cancelTargeting(){targeting=null;renderRites();updateReadyMarks()}
 async function onEnemyBeastClick(u,i){
@@ -2007,7 +2355,7 @@ let playerSpend=1;
 function updateAtkPicker(){const max=Math.min(ATTACK_CAP,you.attack);playerSpend=Math.max(1,Math.min(playerSpend,max));$('atkVal').textContent=playerSpend;$('atkMax').textContent='/ '+max+' ATK'}
 function armAttack(){
   if(!(activeSide===you&&!busy&&!gameOver&&!autoMode&&phase==='action'&&you.attack>0))return;
-  cancelTargeting();atkMode=true;playerSpend=Math.min(you.attack,ATTACK_CAP);
+  cancelCardSelection(false);cancelTargeting();atkMode=true;playerSpend=Math.min(you.attack,ATTACK_CAP);
   $('atkPicker').classList.add('show');updateAtkPicker();renderAll();
 }
 function disarmAttack(){atkMode=false;$('atkPicker').classList.remove('show');renderRites();updateReadyMarks()}
@@ -2016,9 +2364,39 @@ $('atkUp').addEventListener('click',()=>{playerSpend++;updateAtkPicker()});
 $('atkCancel').addEventListener('click',disarmAttack);
 /* ---- magic token summon ---- */
 function onTokenZoneClick(i){
-  if(you.tokens[i])return;
+  if(placementMode)return;
+  if(you.tokens[i]){
+    if(busy||activeSide!==you||phase!=='action'||autoMode||gameOver)return;
+    const token=you.tokens[i];
+    showCardActionMenu(token.card.name,[
+      {label:'Activate',run:()=>activateTokenEffect(token,i)},
+      {label:'Sacrifice',run:()=>sacrificeTokenForCredit(i)},
+      {label:'Cancel',run:hideCardActionMenu},
+    ]);
+    return;
+  }
   if(!canSummonToken(you)){if(you.summonedToken)log('You have already summoned a Magic Token this turn.');else if(activeSide===you)log('Not enough Focus for a Magic Token.');return}
   openTokenPicker();
+}
+async function activateTokenEffect(token,i){
+  if(busy||you.tokens[i]!==token)return;
+  const effects=token.card.activatedEffects||[];
+  if(!effects.length){hideCardActionMenu();showEffectNotice(`${token.card.name} resolves automatically`);return}
+  if(!canPaySimpleEffects(you,effects)){showEffectNotice('The activation cost cannot be paid');return}
+  busy=true;hideCardActionMenu();renderRites();
+  const resolved=await applySimpleEffects(you,token.card,effects);
+  if(!resolved)showEffectNotice(`${token.card.name} has no currently resolvable simple effect`);
+  busy=false;renderAll();
+}
+async function sacrificeTokenForCredit(i){
+  if(busy||!you.tokens[i])return;
+  const token=you.tokens[i];
+  busy=true;hideCardActionMenu();hideTokenTip();
+  you.tokens[i]=null;you.sacrificeCredit.tokens++;
+  renderTokens(you);
+  showEffectNotice('Sacrifice readied — 1 Magic Token');
+  log(`<b>${token.card.name}</b> is offered as a sacrifice.`,token.card.el);
+  await sleep(140);busy=false;renderAll();
 }
 function openTokenPicker(){
   const list=you.tokenInv.filter(id=>CARDS[id].cost<=you.focus);
@@ -2026,8 +2404,8 @@ function openTokenPicker(){
   list.forEach(id=>{const c=CARDS[id];
     const b=document.createElement('button');b.className='tpick el-'+c.el;
     b.innerHTML=`<span class="invcost"><i>${c.cost}</i></span><span class="tpname">${c.name}</span><span class="tprule">${c.rules.replace(/\[\w+\]\s*/,'')}</span>`;
-    b.onmouseenter=()=>inspect(c);
-    b.onclick=()=>{$('tokenPicker').classList.remove('show');summonTokenByPlayer(id)};
+    b.onmouseenter=()=>showTokenTip(c,b);b.onmouseleave=hideTokenTip;b.onfocus=()=>showTokenTip(c,b);b.onblur=hideTokenTip;
+    b.onclick=()=>{hideTokenTip();$('tokenPicker').classList.remove('show');summonTokenByPlayer(id)};
     box.appendChild(b);
   });
   $('tokenPicker').classList.add('show');
@@ -2039,10 +2417,10 @@ async function summonTokenByPlayer(id){
   await animSummonToken(you,id);
   busy=false;renderAll();
 }
-$('tokenPickerClose').addEventListener('click',()=>$('tokenPicker').classList.remove('show'));
-$('tokenPicker').addEventListener('click',e=>{if(e.target.id==='tokenPicker')$('tokenPicker').classList.remove('show')});
+$('tokenPickerClose').addEventListener('click',()=>{hideTokenTip();$('tokenPicker').classList.remove('show')});
+$('tokenPicker').addEventListener('click',e=>{if(e.target.id==='tokenPicker'){hideTokenTip();$('tokenPicker').classList.remove('show')}});
 addEventListener('keydown',e=>{
-  if(e.key==='Escape'){cancelTargeting();disarmAttack();$('invOverlay').classList.remove('show');$('tokenPicker').classList.remove('show')}
+  if(e.key==='Escape'){hideTokenTip();cancelCardSelection();cancelTargeting();disarmAttack();hideCardActionMenu();$('invOverlay').classList.remove('show');$('tokenPicker').classList.remove('show')}
   if(e.key===' '&&!busy&&activeSide===you&&phase==='action'){e.preventDefault();endPlayerTurn()}
 });
 $('turnMedal').addEventListener('click',endPlayerTurn);
@@ -2205,5 +2583,5 @@ addEventListener('resize',fit);fit();
 /* init */
 buildBoard();buildDecks();
 renderAll();
-inspect(CARDS.pyraxis);
+inspect(CARDS.maria);
 </script>
